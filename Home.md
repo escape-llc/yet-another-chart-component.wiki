@@ -54,3 +54,8 @@ And then creation just assigns the `DataContext` to the `Page` and our work here
 	DataContext = vm;
 
 Thanks Data Binding!
+
+## Screen Shot
+
+And this is what we currently get from the above XAML and code:
+![yacc demo screen shot](http://escape-technology-llc.com/mobile/wp-content/gallery/main/yacc-chart-demo.png)
