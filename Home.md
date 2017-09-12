@@ -22,4 +22,4 @@ Let's get started!  Here is a quick example of a chart with a couple series in i
 			</charts:Chart.Components>
 		</charts:Chart>
 
-This example is current as of
+XAML is current as of [this commit](https://github.com/escape-llc/yet-another-chart-component/commit/37f0883218e78f210693ce5a175aafed416ee383).
