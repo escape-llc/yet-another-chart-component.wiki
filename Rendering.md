@@ -1,0 +1,20 @@
+# Rendering
+The .NET Framework likes to call certain methods like `LayoutUpdated` very frequently, so internally the `Chart` implementation goes to great lengths to debounce this, and call additional methods only when absolutely necessary.  In particular, LayoutUpdated is called with the same rectangle size very often.
+
+## Calculating the Chart
+Here is where many chart frameworks bite it!  At some point, "series" values must become "chart" values, the "world" to "device" coordinate transformation.  The mistake is made when committing to "device" coordinates for the chart elements.
+
+Why is this a mistake?  Re-read the paragraph about `LayoutUpdated` up there!  Even in the case where the layout *really does* require updating, they are now left with traversing the data of every series, and recomputing *new* device coordinates for every element in the chart.  Maybe not an issue for small data sets, but there's a better way anyway.
+
+## Transform Invariance
+Since WPF came out, we've had this awesome thing called a `Transform`.  Of course, anyone who knows about Linear Algebra (e.g. Game Programming) has known about this for a long time.  So the "better way" is to just store the series data in its "natural" form, and adjust the `Transform` as required.
+
+Now we've avoided recalculating the entire chart when it resizes.  When the layout changes size, we just adjust the `Transform` for each component, a very fast operation.  There's even the future opportunity to *animate* it!
+
+### Series
+Rendering a series is now exceedingly simple.  Just build up a `PathGeometry` or whatever in *actual values* from the data, and attach to a `Path` and voila!
+
+Well almost.  How do we get the `Transform`, what with multiple series etc.?  This is where the *Axes* come into play.
+
+### Axes
+During processing, each *Series* lets its axes "see" the values its processing.  Eventually the axes "see" every value from every series.  What do they do with this?  Why they use it to provide back to series, so they can *calculate their `Transform`* for their `Path`s etc.
