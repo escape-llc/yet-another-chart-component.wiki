@@ -1,9 +1,11 @@
 # Welcome!
 Welcome to the yet-another-chart-component wiki!
 
->
-PM> Install-Package eScapeLLC.UWP.Charts
-
+# NuGet
+At some point you can do this:
+```
+   PM> Install-Package eScapeLLC.UWP.Charts
+```
 
 # Goals
 * XAML-oriented chart components.
