@@ -38,7 +38,7 @@ Let's get started!  Here is a quick example of a chart with a couple series in i
 	</yacc:Chart>
 ```
 
-XAML is current as of [this commit](https://github.com/escape-llc/yet-another-chart-component/commit/37f0883218e78f210693ce5a175aafed416ee383).
+XAML is current as of [this commit](https://github.com/escape-llc/yet-another-chart-component/commit/d89cb6c57254f4fd428f73809f8895d982504202).
 
 This is evolving, but it gives you a great view of what the rendering properties are, and what the VM binding looks like.
 
