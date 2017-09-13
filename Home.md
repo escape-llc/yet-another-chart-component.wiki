@@ -17,16 +17,26 @@ At some point you can do this:
 # Example XAML
 Let's get started!  Here is a quick example of a chart with a couple series in it:
 
-	<charts:Chart x:Name="cx" Grid.Row="2" Background="Beige" Padding="16" HorizontalContentAlignment="Stretch" VerticalContentAlignment="Stretch">
-		<charts:Chart.Components>
-			<charts:CategoryAxis x:Name="xaxis" AxisFill="{StaticResource black}" />
-			<charts:ValueAxis x:Name="yaxis" Side="Left" AxisFill="{StaticResource red}" GridStroke="{StaticResource gray}" LabelForeground="{StaticResource limegreen}" LabelFormatString="F1"
-				GridVisibility="{Binding ElementName=cb_yaxis_grid,Path=IsChecked,Converter={StaticResource b2v}}" />
-			<charts:ColumnSeries DataSource="{Binding Data}" ValueMemberPath="X" ValueAxisName="yaxis" CategoryAxisName="xaxis" Brush="{StaticResource blue-to-green}" />
-			<charts:LineSeries DataSource="{Binding Data}" ValueMemberPath="Y" ValueAxisName="yaxis" CategoryAxisName="xaxis"
-				Brush="{StaticResource green}" StrokeThickness="5" StrokeLineJoin="Round" StrokeStartLineCap="Round" StrokeEndLineCap="Round" />
-		</charts:Chart.Components>
-	</charts:Chart>
+```
+	<yacc:Chart x:Name="cx" Grid.Row="2" Background="Black" Padding="16" HorizontalContentAlignment="Stretch" VerticalContentAlignment="Stretch">
+		<yacc:Chart.Components>
+			<yacc:CategoryAxis x:Name="xaxis" Side="Bottom" AxisFill="{StaticResource red}" />
+			<yacc:ValueAxis x:Name="yaxis" Side="Left" AxisFill="{StaticResource red}"
+				GridStroke="{StaticResource gray}" LabelForeground="{StaticResource limegreen}"
+				LabelFormatString="F1"
+				GridVisibility="{Binding ElementName=cb_yaxis_grid, Path=IsChecked, Converter={StaticResource b2v}}" />
+			<yacc:ColumnSeries DataSource="{Binding Data}" ValueMemberPath="X"
+				ValueAxisName="yaxis" CategoryAxisName="xaxis"
+				Stroke="DarkOrchid" Fill="{StaticResource blue-to-green}" BarOffset=".25" BarWidth=".25" />
+			<yacc:ColumnSeries DataSource="{Binding Data}" ValueMemberPath="Y"
+				ValueAxisName="yaxis" CategoryAxisName="xaxis"
+				Stroke="DarkOrchid" Fill="{StaticResource green-to-blue}" BarOffset=".5" BarWidth=".25" />
+			<yacc:LineSeries DataSource="{Binding Data}" ValueMemberPath="Y"
+				ValueAxisName="yaxis" CategoryAxisName="xaxis" CategoryAxisOffset=".5"
+				Stroke="{StaticResource green}" StrokeThickness="5" StrokeLineJoin="Round" StrokeStartLineCap="Round" StrokeEndLineCap="Round" />
+		</yacc:Chart.Components>
+	</yacc:Chart>
+```
 
 XAML is current as of [this commit](https://github.com/escape-llc/yet-another-chart-component/commit/37f0883218e78f210693ce5a175aafed416ee383).
 
@@ -64,4 +74,4 @@ Thanks Data Binding!
 ## Screen Shot
 
 And this is what we currently get from the above XAML and code:
-![yacc demo screen shot](http://escape-technology-llc.com/mobile/wp-content/gallery/main/yacc-chart-demo.png)
+![yacc demo screen shot](http://escape-technology-llc.com/mobile/wp-content/gallery/main/yacc-chart-demo-2.png)
