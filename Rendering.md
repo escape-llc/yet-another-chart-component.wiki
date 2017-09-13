@@ -21,7 +21,7 @@ Rendering a series is now exceedingly simple.  Just build up a `PathGeometry` or
 Well almost.  How do we get the `Transform`, what with multiple series etc.?  This is where the *Axes* come into play.
 
 ### Axes
-During processing, each *Series* lets its axes "see" the values its processing.  Eventually the axes "see" every value from every series.  What do they do with this?  Why they use it to provide back to series, so they can *calculate the * `Transform`s for their `Path`s etc.
+During processing, each *Series* lets its axes "see" the values its processing.  Eventually the axes "see" every value from every series.  What do they do with this?  Why they use it to provide back to series, so they can *calculate the* `Transform`s for their `Path`s etc.
 
 ## Rendering Components
 The process for rendering falls into two general categories:
