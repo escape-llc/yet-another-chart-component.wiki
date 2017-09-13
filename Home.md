@@ -1,6 +1,8 @@
 # Welcome!
 Welcome to the yet-another-chart-component wiki!
 
+`PM> Install-Package eScapeLLC.UWP.Charts`
+
 # Goals
 * XAML-oriented chart components.
 * Entire chart renders into a single `Canvas` with `Path`, `Geometry` etc..
