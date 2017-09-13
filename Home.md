@@ -9,7 +9,9 @@ At some point you can do this:
 
 # Goals
 * XAML-oriented chart components.
-* Entire chart renders into a single `Canvas` with `Path`, `Geometry` etc..
+* Entire chart renders into a single `Canvas` using `Path`, `Geometry` etc.
+* Minimize reprocessing of series data.
+* Efficient resize behavior.
 * Independent `DataSource` per series component.
 * Axis control.
 * Easy to use!
