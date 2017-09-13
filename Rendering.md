@@ -21,7 +21,7 @@ Rendering a series is now exceedingly simple.  Just build up a `PathGeometry` or
 Well almost.  How do we get the `Transform`, what with multiple series etc.?  This is where the *Axes* come into play.
 
 ### Axes
-During processing, each *Series* lets its axes "see" the values its processing.  Eventually the axes "see" every value from every series.  What do they do with this?  Why they use it to provide back to series, so they can *calculate their `Transform`* for their `Path`s etc.
+During processing, each *Series* lets its axes "see" the values its processing.  Eventually the axes "see" every value from every series.  What do they do with this?  Why they use it to provide back to series, so they can *calculate the * `Transform`s for their `Path`s etc.
 
 ## Rendering Components
 The process for rendering falls into two general categories:
@@ -36,7 +36,7 @@ This executes all aspects of the layout process.
 * render/transform axes
 * transform series
 
-Each `ChartComponent` maintains a `Dirty` flag, which it uses to bypass re-calculations during the *render* step.
+Each `ChartComponent` maintains a `Dirty` flag, which it uses to bypass re-calculations during the *render* step.  This can make a *full* render fast, if only one `ChartComponent` of many was changed.
 
 ### Transforms Render
 This is very fast, consisting of only the *transform* portion.  This render is performed when no data has changed, only the size of the `Chart`s rectangle changed.
