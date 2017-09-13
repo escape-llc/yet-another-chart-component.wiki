@@ -1,5 +1,9 @@
-# Rendering
+# Chatty Framework
 The .NET Framework likes to call certain methods like `LayoutUpdated` very frequently, so internally the `Chart` implementation goes to great lengths to debounce this, and call additional methods only when absolutely necessary.  In particular, LayoutUpdated is called with the same rectangle size very often.
+
+Another place where non-determinism abounds is in the `DataContextChanged` event chains.  Again, the `Chart` makes efforts not redistribute a new `DataContext` to components, unless it really did change.
+
+There are also some subtleties tracking `ObservableCollection` with regard to entering the Visual Tree.  Components that start out in the XAML get triggered through the collection's callbacks very early, before the VT is available.  Again, the `Chart` makes an effort to defer these until such time is appropriate.
 
 ## Calculating the Chart
 Here is where many chart frameworks bite it!  At some point, "series" values must become "chart" values, the "world" to "device" coordinate transformation.  The mistake is made when committing to "device" coordinates for the chart elements.
