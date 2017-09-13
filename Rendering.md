@@ -1,5 +1,5 @@
 ## Chatty Framework
-The .NET Framework likes to call certain methods like `LayoutUpdated` very frequently, so internally the `Chart` implementation goes to great lengths to debounce this, and call additional methods only when absolutely necessary.  In particular, LayoutUpdated is called with the same rectangle size very often.
+The .NET Framework likes to call certain methods like `LayoutUpdated` very frequently, so internally the `Chart` implementation goes to great lengths to debounce this, and call additional methods only when absolutely necessary.  In particular, `LayoutUpdated` is called with the same rectangle size very often, usually due to changes elsewhere in the Visual Tree.
 
 Another place where non-determinism abounds is in the `DataContextChanged` event chains.  Again, the `Chart` makes efforts not redistribute a new `DataContext` to components, unless it really did change.
 
