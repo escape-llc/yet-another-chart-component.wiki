@@ -1,4 +1,3 @@
-# Packaging
 This page is general information on publishing packages from Visual Studio 2017, and not specific to this project.
 
 ## NuGet Command Line
