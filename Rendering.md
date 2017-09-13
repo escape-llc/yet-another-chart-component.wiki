@@ -1,4 +1,4 @@
-# Chatty Framework
+## Chatty Framework
 The .NET Framework likes to call certain methods like `LayoutUpdated` very frequently, so internally the `Chart` implementation goes to great lengths to debounce this, and call additional methods only when absolutely necessary.  In particular, LayoutUpdated is called with the same rectangle size very often.
 
 Another place where non-determinism abounds is in the `DataContextChanged` event chains.  Again, the `Chart` makes efforts not redistribute a new `DataContext` to components, unless it really did change.
@@ -22,3 +22,21 @@ Well almost.  How do we get the `Transform`, what with multiple series etc.?  Th
 
 ### Axes
 During processing, each *Series* lets its axes "see" the values its processing.  Eventually the axes "see" every value from every series.  What do they do with this?  Why they use it to provide back to series, so they can *calculate their `Transform`* for their `Path`s etc.
+
+## Rendering Components
+The process for rendering falls into two general categories:
+* a *full* render
+* a *transforms* render
+
+### Full Render
+This executes all aspects of the layout process.
+* axes are reset
+* layout
+* render series
+* render/transform axes
+* transform series
+
+Each `ChartComponent` maintains a `Dirty` flag, which it uses to bypass re-calculations during the *render* step.
+
+### Transforms Render
+This is very fast, consisting of only the *transform* portion.  This render is performed when no data has changed, only the size of the `Chart`s rectangle changed.
