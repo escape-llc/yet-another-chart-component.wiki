@@ -1,3 +1,5 @@
+This page discusses rendering in general, and also how it pertains to `YACC`.
+
 ## Chatty Framework
 The .NET Framework likes to call certain methods like `LayoutUpdated` very frequently, so internally the `Chart` implementation goes to great lengths to debounce this, and call additional methods only when absolutely necessary.  In particular, `LayoutUpdated` is called with the same rectangle size very often, usually due to changes elsewhere in the Visual Tree.
 
@@ -23,6 +25,29 @@ Well almost.  How do we get the `Transform`, what with multiple series etc.?  Th
 ### Axes
 During processing, each *Series* lets its axes "see" the values it's processing.  Eventually the axes "see" every value from every series.  What do they do with this?  Why they use it to provide back to series, so they can *calculate the* `Transform`s for their `Path`s etc.
 
+## Components
+Every `ChartComponent` must implement the core rendering methods:
+
+* layout: claim space for render
+* render: create `Geometry`
+* transforms: adjust `Path` geometry `Transform`s
+
+and the Visual Tree related methods:
+
+* enter: place `Path`s into VT
+* leave: undo the effects of *enter*
+
+### Visual Tree
+Notice that `ChartComponent` does not directly participate in the Visual Tree!  Recall that `Chart` owns the root of the VT, via a `Canvas` in its control template.  Instead `ChartComponent` adds the individual drawable elements it requires, in particular `Path` with associated `Geometry`.
+
+A good example is an *Axis*.  It has several elements:
+
+* the axis "bar" (via `Path`)
+* the grid lines (via another `Path`)
+* the list of labels (via `TextBlock`s)
+
+Notice that the grid lines are not even in the *Axis*'s rectangle!  Because `ChartComponent` get access to the rendering areas available (its own plus the *common* area), it can place elements wherever necessary, and adjust `Transform`s as required, usually a different `Transform` for each `Path`.
+
 ## Rendering Components
 The process for rendering falls into two general categories:
 * a *full* render
@@ -40,3 +65,6 @@ Each `ChartComponent` maintains a `Dirty` flag, which it uses to bypass re-calcu
 
 ### Transforms Render
 This is very fast, consisting of only the *transform* portion.  This render is performed when no data has changed, only the size of the `Chart`s rectangle changed.
+
+### Contexts
+Rather than allow `ChartComponent`s to arbitrarily access Visual Tree etc. this process is carefully controlled via *Context* interfaces.  Each method of the rendering "pipeline" has a corresponding `interface` intended to provide only the necessary access.
