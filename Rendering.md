@@ -1,5 +1,7 @@
 This page discusses rendering in general, and also how it pertains to `YACC`.
 
+This has lots to do with the so-called *Visual Tree* (or VT), which is different from the *Component Tree*, which is structurally represented in the XAML.  This topic assumes you know about this; use Search Engines to find out more!
+
 ## Chatty Framework
 The .NET Framework likes to call certain methods like `LayoutUpdated` very frequently, so internally the `Chart` implementation goes to great lengths to debounce this, and call additional methods only when absolutely necessary.  In particular, `LayoutUpdated` is called with the same rectangle size very often, usually due to changes elsewhere in the Visual Tree.
 
@@ -7,13 +9,13 @@ Another place where non-determinism abounds is in the `DataContextChanged` event
 
 There are also some subtleties tracking `ObservableCollection` with regard to entering the Visual Tree.  Components that start out in the XAML get triggered through the collection's callbacks very early, before the VT is available.  Again, the `Chart` makes an effort to defer these until such time is appropriate.
 
-## Calculating the Chart
+## Chart Coordinates
 Here is where many chart frameworks bite it!  At some point, "series" values must become "chart" values, the "world" to "device" coordinate transformation.  The mistake is made when committing to "device" coordinates for the chart elements.
 
 Why is this a mistake?  Re-read the paragraph about `LayoutUpdated` up there!  Even in the case where the layout *really does* require updating, they are now left with traversing the data of every series, and recomputing *new* device coordinates for every element in the chart.  Maybe not an issue for small data sets, but there's a better way anyway.
 
 ## Transform Invariance
-Since WPF came out, we've had this awesome thing called a `Transform`.  Of course, anyone who knows about Linear Algebra (e.g. Game Programming) has known about this for a long time.  So the "better way" is to just store the series data in its "natural" form, and adjust the `Transform` as required.
+Since WPF came out, we've had this awesome thing called a `Transform`.  Of course, anyone who knows about Linear Algebra (e.g. Game Programming with DirectX) has known about this for a long time.  So the "better way" is to just store the series data in its "natural" form, and adjust the `Transform` as required.
 
 Now we've avoided recalculating the entire chart when it resizes.  When the layout changes size, we just adjust the `Transform` for each component, a very fast operation.  There's even the future opportunity to *animate* it!
 
