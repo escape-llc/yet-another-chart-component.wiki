@@ -10,10 +10,10 @@ At some point you can do this:
 # Goals
 * XAML-oriented chart components.
 * Entire chart renders into a single `Canvas` using `Path`, `Geometry` etc.
-* Minimize reprocessing of series data.
-* Efficient resize behavior.
-* Independent `DataSource` per series component.
-* Axis control.
+* Minimal reprocessing of series data.
+* Efficient resize behavior via transforms.
+* Independent data sources and series components.
+* "A la carte" visuals composition.
 * Easy to use!
 
 # Example XAML
@@ -45,7 +45,7 @@ Let's get started!  Here is a quick example of a chart with a data source and a 
 </yacc:Chart>
 ```
 
-XAML is current as of [this commit](https://github.com/escape-llc/yet-another-chart-component/commit/d89cb6c57254f4fd428f73809f8895d982504202).
+XAML is current as of [this commit](https://github.com/escape-llc/yet-another-chart-component/commit/cf56194740266cad4b7fba291d62df5281703330).
 
 This is evolving, but it gives you a great view of what the rendering properties are, and what the VM binding looks like.
 
