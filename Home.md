@@ -17,27 +17,32 @@ At some point you can do this:
 * Easy to use!
 
 # Example XAML
-Let's get started!  Here is a quick example of a chart with a couple series in it:
+Let's get started!  Here is a quick example of a chart with a data source and a some series in it:
 
 ```
-	<yacc:Chart x:Name="cx" Grid.Row="2" Background="Black" Padding="16" HorizontalContentAlignment="Stretch" VerticalContentAlignment="Stretch">
-		<yacc:Chart.Components>
-			<yacc:CategoryAxis x:Name="xaxis" Side="Bottom" AxisFill="{StaticResource red}" />
-			<yacc:ValueAxis x:Name="yaxis" Side="Left" AxisFill="{StaticResource red}"
-				GridStroke="{StaticResource gray}" LabelForeground="{StaticResource limegreen}"
-				LabelFormatString="F1"
-				GridVisibility="{Binding ElementName=cb_yaxis_grid, Path=IsChecked, Converter={StaticResource b2v}}" />
-			<yacc:ColumnSeries DataSource="{Binding Data}" ValueMemberPath="X"
-				ValueAxisName="yaxis" CategoryAxisName="xaxis"
-				Stroke="DarkOrchid" Fill="{StaticResource blue-to-green}" BarOffset=".25" BarWidth=".25" />
-			<yacc:ColumnSeries DataSource="{Binding Data}" ValueMemberPath="Y"
-				ValueAxisName="yaxis" CategoryAxisName="xaxis"
-				Stroke="DarkOrchid" Fill="{StaticResource green-to-blue}" BarOffset=".5" BarWidth=".25" />
-			<yacc:LineSeries DataSource="{Binding Data}" ValueMemberPath="Y"
-				ValueAxisName="yaxis" CategoryAxisName="xaxis" CategoryAxisOffset=".5"
-				Stroke="{StaticResource green}" StrokeThickness="5" StrokeLineJoin="Round" StrokeStartLineCap="Round" StrokeEndLineCap="Round" />
-		</yacc:Chart.Components>
-	</yacc:Chart>
+<yacc:Chart x:Name="cx" Grid.Row="2" Background="Black" Padding="16" HorizontalContentAlignment="Stretch" VerticalContentAlignment="Stretch">
+	<yacc:Chart.DataSources>
+		<yacc:DataSource x:Name="data" Items="{Binding Data}"/>
+	</yacc:Chart.DataSources>
+	<yacc:Chart.Components>
+		<yacc:CategoryAxis x:Name="xaxis" Side="Bottom" AxisFill="{StaticResource red}"
+			LabelForeground="{StaticResource limegreen}" />
+		<yacc:ValueAxis x:Name="yaxis" Side="Left" AxisFill="{StaticResource red}"
+			GridStroke="{StaticResource gray}" LabelForeground="{StaticResource limegreen}"
+			LabelFormatString="F1"
+			GridVisibility="{Binding ElementName=cb_yaxis_grid, Path=IsChecked, Converter={StaticResource b2v}}" />
+		<yacc:ColumnSeries DataSourceName="data" ValueMemberPath="Value1" CategoryLabelPath="Label"
+			ValueAxisName="yaxis" CategoryAxisName="xaxis"
+			Stroke="DarkOrchid" Fill="{StaticResource blue-to-green}" BarOffset=".25" BarWidth=".25" />
+		<yacc:ColumnSeries DataSourceName="data" ValueMemberPath="Value2"
+			ValueAxisName="yaxis" CategoryAxisName="xaxis"
+			Stroke="DarkOrchid" Fill="{StaticResource green-to-blue}" BarOffset=".5" BarWidth=".25" />
+		<yacc:LineSeries DataSourceName="data" ValueMemberPath="Value2"
+			ValueAxisName="yaxis" CategoryAxisName="xaxis" CategoryAxisOffset=".5"
+			Stroke="{StaticResource green}" StrokeThickness="5"
+			StrokeLineJoin="Round" StrokeStartLineCap="Round" StrokeEndLineCap="Round" />
+	</yacc:Chart.Components>
+</yacc:Chart>
 ```
 
 XAML is current as of [this commit](https://github.com/escape-llc/yet-another-chart-component/commit/d89cb6c57254f4fd428f73809f8895d982504202).
@@ -48,32 +53,37 @@ This is evolving, but it gives you a great view of what the rendering properties
 
 Hooking in the data is pretty straightforward; here's some C# for you!  First *very primordial* View Model classes:
 
-	public class Observation {
-		public double X { get; set; }
-		public double Y { get; set; }
-		public DateTimeOffset Timestamp { get; set; } = DateTimeOffset.Now;
-		public Observation(double xx, double yy) { X = xx; Y = yy; }
-	}
-	public class ViewModel {
-		public ObservableCollection<Observation> Data { get; private set; } = new ObservableCollection<Observation>();
-	}
+```
+public class Observation {
+	public String Label { get; private set; }
+	public double Value1 { get; private set; }
+	public double Value2 { get; private set; }
+	public DateTimeOffset Timestamp { get; set; } = DateTimeOffset.Now;
+	public Observation(String label, double v1, double v2) { Label = label; Value1 = v1; Value2 = v2; }
+}
+public class ViewModel {
+	public ObservableCollection<Observation> Data { get; private set; } = new ObservableCollection<Observation>();
+}
+```
 
-This is yucky!  Just for the sake of example.
+This is yucky (I know)!  Just for the sake of example.
 
 And then creation just assigns the `DataContext` to the `Page` and our work here is done!
 
-	var vm = new ViewModel();
-	vm.Data.Add(new Observation(0, 0));
-	vm.Data.Add(new Observation(1, 10));
-	vm.Data.Add(new Observation(2, 5));
-	vm.Data.Add(new Observation(3, -10));
-	vm.Data.Add(new Observation(4, -5));
-	vm.Data.Add(new Observation(5, 0));
-	DataContext = vm;
+```
+var vm = new ViewModel();
+vm.Data.Add(new Observation("Group 1", -0.5, 0.02));
+vm.Data.Add(new Observation("Group 2", 3, 10));
+vm.Data.Add(new Observation("Group 3", 2, 5));
+vm.Data.Add(new Observation("Group 4", 3, -10));
+vm.Data.Add(new Observation("Group 5", 4, -5));
+vm.Data.Add(new Observation("Group 6", -5.25, 0.04));
+DataContext = vm;
+```
 
 Thanks Data Binding!
 
 ## Screen Shot
 
 And this is what we currently get from the above XAML and code:
-![yacc demo screen shot](http://escape-technology-llc.com/mobile/wp-content/gallery/main/yacc-chart-demo-2.png)
+![yacc demo screen shot](http://escape-technology-llc.com/mobile/wp-content/gallery/main/yacc-chart-demo-3.png)
