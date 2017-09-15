@@ -30,13 +30,13 @@ Let's get started!  Here is a quick example of a chart with a data source and a 
 			GridStroke="{StaticResource gray}" LabelForeground="{StaticResource limegreen}"
 			LabelFormatString="F1"
 			GridVisibility="{Binding ElementName=cb_yaxis_grid, Path=IsChecked, Converter={StaticResource b2v}}" />
-		<yacc:ColumnSeries DataSourceName="data" ValueMemberPath="Value1" CategoryLabelPath="Label"
+		<yacc:ColumnSeries DataSourceName="data" ValuePath="Value1" CategoryLabelPath="Label"
 			ValueAxisName="yaxis" CategoryAxisName="xaxis"
 			Stroke="DarkOrchid" Fill="{StaticResource blue-to-green}" BarOffset=".25" BarWidth=".25" />
-		<yacc:ColumnSeries DataSourceName="data" ValueMemberPath="Value2"
+		<yacc:ColumnSeries DataSourceName="data" ValuePath="Value2"
 			ValueAxisName="yaxis" CategoryAxisName="xaxis"
 			Stroke="DarkOrchid" Fill="{StaticResource green-to-blue}" BarOffset=".5" BarWidth=".25" />
-		<yacc:LineSeries DataSourceName="data" ValueMemberPath="Value2"
+		<yacc:LineSeries DataSourceName="data" ValuePath="Value2"
 			ValueAxisName="yaxis" CategoryAxisName="xaxis" CategoryAxisOffset=".5"
 			Stroke="{StaticResource green}" StrokeThickness="5"
 			StrokeLineJoin="Round" StrokeStartLineCap="Round" StrokeEndLineCap="Round" />
@@ -47,6 +47,10 @@ Let's get started!  Here is a quick example of a chart with a data source and a 
 XAML is current as of [this commit](https://github.com/escape-llc/yet-another-chart-component/commit/cf56194740266cad4b7fba291d62df5281703330).
 
 This is evolving, but it gives you a great view of what the rendering properties are, and what the VM binding looks like.
+
+One thing to notice is liberal use of `x:Name` attributes to "name" things.  This is used as a simple way to "connect" components to each other, e.g. series and axes, series and data sources.  These properties end in `Name`.
+
+Connecting to data source values is via the "member path" binding syntax; these properties end in `Path`.
 
 ## View Model
 
