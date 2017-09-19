@@ -19,15 +19,17 @@ The Data Source organizes updates by having *renderers* register their interface
 
 A Renderer has these entry points:
 
-* preamble: express interest in rendering pass.  A Renderer *must* create a *state* object it receives back in following calls, or returns `NULL` to refrain from being called this pass.
-* render: process a value from the data source.
-* render complete: all values were seen by all Renderers.
-* postamble: finalize calculations and commit drawing objects.
+* `preamble`: express interest in rendering pass.  A Renderer *must* create a *state* object it receives back in following calls, or returns `NULL` to refrain from being called this pass.
+* `render`: process a value from the data source.
+* `render-complete`: all values were seen by all Renderers.
+* `postamble`: finalize calculations and commit drawing objects.
+
+After this completes, Data Source processing is over, and the rest of the "higher-level" rendering process takes over, by calling `Transform` etc.
 
 ### Algorithm
-The Data Source rendering breaks down into these "phases":
+The Data Source rendering process breaks down into these "phases":
 
-* I: call `preamble` on all Renderers.  save the ones that return non-`null` for the following phases.  each following item implicitly operates on this list.
-* II: for each data item, call `render`.
-* III: call `render-complete`.
-* IV: call `postamble`.
+* I: Call `preamble` on all Renderers.  Save the ones that return non-`null` for the following phases.  Each following item implicitly operates on this list.
+* II: For each data item, call `render`.
+* III: Call `render-complete`.
+* IV: Call `postamble`.
