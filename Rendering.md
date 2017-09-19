@@ -59,7 +59,7 @@ The process for rendering falls into two general categories:
 This executes all aspects of the layout process.
 * axes are reset
 * layout
-* render series
+* render data sources (see that page for details)
 * render/transform axes
 * transform series
 
