@@ -1,0 +1,42 @@
+## Legend and Decorations
+Other "decorations" like custom background, are simply their own components, instead of "shoehorning" the properties onto some other XAML element.  The goal is "ala carte" visual composition, using multiple "small" components, where *you* have the ultimate control of the stacking order!
+
+Rather than have a dedicated component for this, we take the opposite approach, and simply expose an `ObservableCollection` containing the legend items, for you to bind, stylize, position, animate, etc. in an `ItemsControl` of your choice!  Indeed the demo chart is actually in a `RelativePanel` with additional UI.
+
+```
+<RelativePanel Background="{ThemeResource ApplicationPageBackgroundThemeBrush}">
+	<TextBlock x:Name="title" HorizontalAlignment="Stretch" TextAlignment="Center" Padding="4" Text="eScape LLC YACC Demo"
+		RelativePanel.AlignLeftWithPanel="True" RelativePanel.AlignTopWithPanel="True" RelativePanel.AlignRightWithPanel="True"/>
+	<StackPanel x:Name="toolbar" Orientation="Horizontal" Padding="4"
+		RelativePanel.Below="title">
+		<CheckBox x:Name="cb_yaxis_grid" Content="Value (Y) axis grid" IsChecked="True"/>
+		<Button x:Name="add_item" Margin="2,0" Content="Add Item" Click="add_item_Click"/>
+		<Button x:Name="remove_head" Margin="2,0" Content="Remove Head" Click="remove_head_Click"/>
+		<Button x:Name="add_and_remove_head" Margin="2,0" Content="Both" Click="add_and_remove_head_Click"/>
+	</StackPanel>
+	<yacc:Chart x:Name="chart"> ...snip... </yacc:Chart>
+	<Border Background="DarkGray" CornerRadius="4" BorderBrush="White" BorderThickness="2" Margin="0,8,8,0" RelativePanel.AlignRightWith="chart" RelativePanel.AlignTopWith="chart">
+		<ItemsControl x:Name="legend" Margin="2" Padding="2" ItemsSource="{Binding ElementName=chart,Path=LegendItems}" ItemTemplate="{StaticResource LegendItem}"/>
+	</Border>
+</RelativePanel>
+```
+
+So we took the liberty of making a fancy `Border` around the `ItemsControl` hosting the *Legend*, and positioning it in the `RelativePanel`.  An `ElementName` binding for `ItemsSource` and an `ItemTemplate` complete the hook-up.
+
+## Data Template
+As of current commit, the `Legend` implementation is very simple, as this `DataTemplate` demonstrates:
+
+```
+<DataTemplate x:Key="LegendItem">
+	<Grid Padding="2">
+		<Grid.ColumnDefinitions>
+			<ColumnDefinition Width="Auto"/>
+			<ColumnDefinition Width="*"/>
+		</Grid.ColumnDefinitions>
+		<Rectangle Fill="{Binding Fill}" Stroke="{Binding Stroke}" Width="24" />
+		<TextBlock Grid.Column="1" Margin="4,0,0,0" Foreground="White" FontSize="10" Text="{Binding Title}"/>
+	</Grid>
+</DataTemplate>
+```
+
+This is simply a color "swatch" and the series title (supplied via XAML).
