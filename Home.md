@@ -65,13 +65,18 @@ One thing to notice is liberal use of `x:Name` attributes to "name" things.  Thi
 
 Connecting to data source values is via the "member path" binding syntax; these properties end in `Path`.
 
+## Data
+You likely have the data in one or more collections, ideally an `IList` or other `IEnumerable`.  These go into the `yacc:Chart.DataSources` collection.  Each `yacc:DataSource` element refers to a collection via *data binding*.
+
 ## Rendering
-The order of the components is the order of drawing, so the above `Chart` draws the value axis grid lines *over top* of everything.  This also controls how the `MarkerSeries` layers with the `ColumnSeries`; it's that way primarily to demonstrate how the `Path`s stack up.
+The visual elements making up a chart go into the `yacc:Chart.Components` collection.  A *visual element* is very loosely defined: background, axes, grid lines, and series are the ones currently available, but other "decorations" are coming.
+
+The order of the components is the order of drawing (standard for XAML visual trees), so the above `Chart` draws the value axis grid lines *over top* of everything.  This also controls how the `MarkerSeries` layers with the `ColumnSeries`; it's that way primarily to demonstrate how the `Path`s stack up.
 
 ## View Model
-Hooking in the data is straightforward; here's some C# for you!  The `DataSource` is biased toward "instance" data, like the properties of a `class` (see below).  This encourages collecting the chart's values into a single instance, rather than having "parallel arrays" of single values, though that is also supported.
+Hooking in the data is straightforward; see below for some C#!  The `DataSource` is biased toward "instance" data, like the properties of a `class` (see below).  This encourages collecting the chart's values into a single instance, rather than having "parallel arrays" of single values, though that is also supported.
 
-A *very primordial* View Model classes:
+A *very primordial* View Model classes (from the demo application):
 
 ```
 public class Observation {
@@ -115,6 +120,8 @@ DataContext = vm;
 ```
 
 Thanks Data Binding!
+
+Notice we are not using a "scaled" X-axis, but rather a "category" X-axis, which is a series of discrete "cells" within which the series are positioned in a "relative" fashion; each "cell" internally ranges from [0..1] and is the unit for `CategoryAxisOffset` et al.
 
 ## Screen Shot
 
