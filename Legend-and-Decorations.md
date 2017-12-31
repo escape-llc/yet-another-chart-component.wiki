@@ -1,5 +1,15 @@
-Other "decorations" like custom background, are simply their own components, instead of "shoehorning" the properties onto some other XAML element.  The goal is "ala carte" visual composition, using multiple "small" components, where *you* have the ultimate control of the stacking order!
+## Internal Decorations
+Internal chart "decorations" like custom data area background, are their own components within the `yacc:Chart.Components` collection.  The goal is "ala carte" visual composition, using multiple "small" components, where *you* have control of the stacking order.
 
+Want a semi-transparent "haze" over your data series?  Simply put the "background" last, so it renders on top!
+
+## External Decorations
+Other chart "elements" which may appear either within the `Chart` bounding box, or outside it, are handled differently.
+
+### Title
+There is no chart title *property*; we rely on *you* to provide a presentation, if desired.  Series have a `Title` property; these are exposed via the `Legend` class and the `LegendItems` collection.
+
+### Legend
 Rather than make the *legend* a component, we took the opposite approach, and expose it as *data*: an `ObservableCollection` containing the legend items, for you to bind, stylize, position, animate, etc. in an `ItemsControl` of your choice!  Indeed, the demo chart is actually in a `RelativePanel` with additional UI, as shown below:
 
 ```
