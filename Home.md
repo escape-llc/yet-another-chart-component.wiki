@@ -13,7 +13,7 @@ At some point you can do this:
 * Efficient resize behavior via transforms.
 * Independent data sources and series components.
 * "A la carte" visuals composition.
-* Easy to use!
+* Simple to use!
 
 # Example XAML
 Let's get started!  Here is a quick example of a chart with a data source and a some series in it:
@@ -119,4 +119,4 @@ Thanks Data Binding!
 ## Screen Shot
 
 And this is what we currently get from the above XAML and code:
-![yacc demo screen shot](http://escape-technology-llc.com/mobile/wp-content/gallery/main/yacc-chart-demo-4.png)
+![yacc demo screen shot](http://escape-technology-llc.com/mobile/wp-content/gallery/main/yacc-chart-demo-5.png)
