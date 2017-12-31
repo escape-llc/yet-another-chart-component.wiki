@@ -1,6 +1,6 @@
 Other "decorations" like custom background, are simply their own components, instead of "shoehorning" the properties onto some other XAML element.  The goal is "ala carte" visual composition, using multiple "small" components, where *you* have the ultimate control of the stacking order!
 
-Rather than have a dedicated component for this, we take the opposite approach, and simply expose an `ObservableCollection` containing the legend items, for you to bind, stylize, position, animate, etc. in an `ItemsControl` of your choice!  Indeed the demo chart is actually in a `RelativePanel` with additional UI.
+Rather than make the *legend* a component, we took the opposite approach, and expose it as *data*: an `ObservableCollection` containing the legend items, for you to bind, stylize, position, animate, etc. in an `ItemsControl` of your choice!  Indeed, the demo chart is actually in a `RelativePanel` with additional UI, as shown below:
 
 ```
 <RelativePanel Background="{ThemeResource ApplicationPageBackgroundThemeBrush}">
@@ -20,7 +20,9 @@ Rather than have a dedicated component for this, we take the opposite approach, 
 </RelativePanel>
 ```
 
-So we took the liberty of making a fancy `Border` around the `ItemsControl` hosting the *Legend*, and positioning it in the `RelativePanel`.  An `ElementName` binding for `ItemsSource` and an `ItemTemplate` complete the hook-up.
+We took the liberty of putting a fancy `Border` around the `ItemsControl` hosting the *Legend*, and positioning everything in the `RelativePanel`.  An `ElementName` binding for `ItemsSource` and an `ItemTemplate` complete the hook-up.
+
+Note the XAML ordering; this is important so the *legend* appears on top!
 
 ## Data Template
 As of current commit, the `Legend` implementation is very simple, as this `DataTemplate` demonstrates:
