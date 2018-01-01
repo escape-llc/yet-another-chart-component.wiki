@@ -25,7 +25,7 @@ Rendering a series is now exceedingly simple.  Just build up a `PathGeometry` or
 Well almost.  How do we get the `Transform`, what with multiple series etc.?  This is where the *Axes* come into play.
 
 ### Axes
-During processing, each *Series* lets its axes "see" the values it's processing.  Eventually the axes "see" every value from every series.  What do they do with this?  Why they use it to provide back to series, so they can *calculate the* `Transform`s for their `Path`s etc.
+During processing, each *Series* tracks its *Minimum* and *Maximum* values on all axes.  At a strategic point, all *Series* limits are passed to the *Axes*, which compute the "global" limits for all series.  Come `Transform` time, they provide this back to each *Series*, so they can calculate the `Transform`s for their `Path`s etc.
 
 ## Components
 Every `ChartComponent` must implement the core rendering methods:
