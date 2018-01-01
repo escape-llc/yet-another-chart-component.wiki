@@ -18,7 +18,7 @@ From *Package Manager Console*:
 * Simple to use!
 
 # Example XAML
-Let's get started!  Here is a quick example of a chart with a data source and a some series in it:
+Let's get started!  Here is the chart from the sample application, with a data source and a some series in it:
 
 ```
 <yacc:Chart x:Name="chart" Background="Black" Padding="32" HorizontalContentAlignment="Stretch" VerticalContentAlignment="Stretch"
