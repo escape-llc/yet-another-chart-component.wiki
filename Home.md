@@ -1,10 +1,12 @@
 Welcome to the yet-another-chart-component wiki!
 
 # NuGet
-At some point you can do this:
+From *Package Manager Console*:
+
 ```
    PM> Install-Package eScapeLLC.UWP.Charts
 ```
+[Package page on nuget.org](https://www.nuget.org/packages/eScapeLLC.UWP.Charts/)
 
 # Goals
 * XAML-oriented chart components.
