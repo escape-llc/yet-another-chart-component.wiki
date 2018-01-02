@@ -1,4 +1,4 @@
-This page discusses rendering in general, and also how it pertains to `YACC`.
+This page discusses rendering in general, and also how it pertains to **YACC**.
 
 This has lots to do with the so-called *Visual Tree* (or VT), which is different from the *Component Tree*, which is structurally represented in the XAML.  This topic assumes you know about this; use Search Engines to find out more!
 
