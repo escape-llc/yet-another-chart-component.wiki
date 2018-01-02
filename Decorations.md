@@ -32,7 +32,7 @@ Rather than make the *legend* a component, we took the opposite approach, and ex
 
 We took the liberty of putting a fancy `Border` around the `ItemsControl` hosting the *Legend*, and positioning everything in the `RelativePanel`.  An `ElementName` binding for `ItemsSource` and an `ItemTemplate` complete the hook-up.
 
-Note the XAML ordering; this is important so the *legend* appears on top!
+Note the XAML ordering; this is important so the *legend* appears on top!  Or, if you are a fan of `Canvas.ZIndex` go right ahead and use that.
 
 ## Data Template
 As of current commit, the `Legend` implementation is very simple, as this `DataTemplate` demonstrates:
