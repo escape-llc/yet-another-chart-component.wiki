@@ -26,3 +26,4 @@ The simplest example is the demo chart, which has two axes.  Each claims its spa
 1. Horizontal Category axis on Bottom.  Claims a rectangle of desired *height* along *Bottom* edge.
 1. The `Background` and `Series` components do not claim space.  They are always assigned to the *data* rectangle.
 1. Vertical Value axis on Left.  Claims a rectangle of desired *width* along *Left* edge.
+   * the "overlap" in the Bottom-left corner is eliminated from both intersecting rectangles.
