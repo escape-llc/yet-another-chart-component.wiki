@@ -8,6 +8,9 @@ From *Package Manager Console*:
 ```
 [Package page on nuget.org](https://www.nuget.org/packages/eScapeLLC.UWP.Charts/)
 
+## Note
+This documentation wiki is tied to the **current commit**, and not the **current package version**!  There will be periods where these are out-of-sync.
+
 # Goals
 * XAML-oriented chart components.
 * Entire chart renders into a single `Canvas` using `Path`, `Geometry` etc.
