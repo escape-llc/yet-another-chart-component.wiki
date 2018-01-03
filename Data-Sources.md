@@ -31,5 +31,7 @@ The Data Source rendering process breaks down into these "phases":
 
 * I: Call `preamble` on all Renderers.  Save the ones that return non-`null` for the following phases.  Each following item implicitly operates on this list.
 * II: For each data item, call `render`.
-* III: Call `render-complete`.
+* IIIa: Call `render-complete`.
+* IIIb: Call back on context for `after-render-complete`.
+   * this allows "external" components to perform axis adjustments if necessary, e.g. `HorizontalRule`.
 * IV: Call `postamble`.
