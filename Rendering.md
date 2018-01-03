@@ -1,6 +1,6 @@
 This page discusses rendering in general, and also how it pertains to **YACC**.
 
-This has lots to do with the so-called *Visual Tree* (or VT), which is different from the *Component Tree*, which is structurally represented in the XAML.  This topic assumes you know about this; use Search Engines to find out more!
+This has lots to do with the so-called *Visual Tree* (or VT), which is different from the *Component Tree*, which is structurally represented in the XAML.  These are different due to `DataTemplate`, `ContentPresenter` and the like.  This topic assumes you know (a little) about this; use Search Engines to find out more!
 
 ## Chatty Framework
 The .NET Framework likes to call certain methods like `LayoutUpdated` very frequently, so internally the `Chart` implementation goes to great lengths to debounce this, and call additional methods only when absolutely necessary.  In particular, `LayoutUpdated` is called with the same rectangle size very often, usually due to changes elsewhere in the Visual Tree.
@@ -9,10 +9,10 @@ Another place where non-determinism abounds is in the `DataContextChanged` event
 
 There are also some subtleties tracking `ObservableCollection` with regard to entering the Visual Tree.  Components that start out in the XAML get triggered through the collection's callbacks very early, before the VT is available.  Again, the `Chart` makes an effort to defer these until such time is appropriate.
 
-## Chart Coordinates
+## Coordinates
 Here is where many chart frameworks bite it!  At some point, "series" values must become "chart" values, the "world" to "device" coordinate transformation.  The mistake is made when committing to "device" coordinates for the chart elements.
 
-Why is this a mistake?  Re-read the paragraph about `LayoutUpdated` up there!  Even in the case where the layout *really does* require updating, they are now left with traversing the data of every series, and recomputing *new* device coordinates for every element in the chart.  Maybe not an issue for small data sets, but there's a better way anyway.
+Why is this a mistake?  Re-read the paragraph about `LayoutUpdated` up there!  Even in the case where the layout *really does* require updating, every visual element requires recomputing *new* device coordinates for the new size.  Maybe not an issue for small data sets, but there's a better way anyway.
 
 ## Transform Invariance
 Since WPF came out, we've had this awesome thing called a `Transform`.  Of course, anyone who knows about Linear Algebra (e.g. Game Programming with DirectX) has known about this for a long time.  So the "better way" is to just store the series data in its "natural" form, and adjust the `Transform` as required.
@@ -28,27 +28,29 @@ Well almost.  How do we get the `Transform`, what with multiple series etc.?  Th
 During processing, each *Series* tracks its *Minimum* and *Maximum* values on all axes.  At a strategic point, all *Series* limits are passed to the *Axes*, which compute the "global" limits for all series.  Come `Transform` time, they provide this back to each *Series*, so they can calculate the `Transform`s for their `Path`s etc.
 
 ## Components
-Every `ChartComponent` must implement the core rendering methods:
+Every `ChartComponent` subclass *should* implement (a subset of) the core "require" interfaces:
 
-* layout: claim space for render
-* render: create `Geometry`
-* transforms: adjust `Path` geometry `Transform`s
+* `IRequireLayout`: claim space for rendering.
+* One of the following:
+   * `IRequireRender`: create `Geometry` for *non-series* components (e.g. *decorations*).
+   * `IDataSourceRenderer`: hooks into `DataSource` rendering pipeline.
+* `IRequireAfterRenderComplete`: adjust axes from within `DataSource` rendering pipeline (e.g. `HorizontalRule`).
+* `IRequireTransforms`: adjust `Path` geometry `Transform`s based on current size.
 
-and the Visual Tree related methods:
+and the Visual Tree related interface:
 
-* enter: place `Path`s into VT
-* leave: undo the effects of *enter*
+* `IRequireEnterLeave`: place `Path`s into VT, undo the effects of *enter*
 
 ### Visual Tree
-Notice that `ChartComponent` does not directly participate in the Visual Tree!  Recall that `Chart` owns the root of the VT, via a `Canvas` in its control template.  Instead `ChartComponent` adds the individual drawable elements it requires, in particular `Path` with associated `Geometry`.
+Notice that `ChartComponent`s do not directly participate in the Visual Tree!  Recall that `Chart` owns the root of the VT, via a `Canvas` in its control template.  Instead component add the individual drawable elements required, in particular `Path` with associated `Geometry`.
 
-A good example is an *Axis*.  It has several elements:
+A good example is an *Axis*.  It has several visual elements:
 
 * the axis "bar" (via `Path`)
 * the grid lines (via another `Path`)
 * the list of labels (via `TextBlock`s)
 
-Notice that the grid lines are not even in the *Axis*'s rectangle!  Because `ChartComponent` get access to the rendering areas available (its own plus the *common* area), it can place elements wherever necessary, and adjust `Transform`s as required, usually a different `Transform` for each `Path`.
+Notice that the grid lines are not even in the *Axis*'s rectangle!  Because `ChartComponent` gets access to the rendering areas available (its own plus the *common* area), it can place elements wherever necessary, and adjust `Transform`s as required, usually a different `Transform` for each `Path`.
 
 ## Rendering Components
 The process for rendering falls into two general categories:
@@ -59,7 +61,7 @@ The process for rendering falls into two general categories:
 This executes all aspects of the layout process.
 * axes are reset
 * layout
-* render data sources (see that page for details)
+* data source rendering pipeline (see that page for details)
 * render/transform axes
 * transform series
 
