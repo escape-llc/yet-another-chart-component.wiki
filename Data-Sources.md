@@ -1,9 +1,9 @@
 At first this wasn't going to exist, but now it does!
 
-## Why Bother?
+## Don't be Naive
 This seems like extra work, I know!  However, the benefits are worth the extra organization.
 
-Consider the sample chart on the wiki's Home page.  It's building 3 different series from the same "row" of data.  In earlier version, this caused 3 traversals of the data set, one per series.  With data sources, we get only one.  Now you may correctly note: we have not really reduced the *total* number of operations.  That's true, but that's not where the benefits lie.
+Consider the chart in the demo application (also shown on this wiki's Home page).  It's building 4 different series from the same "row" of data.  A naive strategy causes 4 *separate* traversals of the data set, one per series.  With data sources, we get only one.  Now you may correctly note: we have not really reduced the *total* number of operations.  That's true (to an extent), but it's not where the benefits lie.
 
 ## Friends With Benefits
 Let's go down the list:
@@ -33,5 +33,5 @@ The Data Source rendering process breaks down into these "phases":
 * II: For each data item, call `render`.
 * IIIa: Call `render-complete`.
 * IIIb: Call back on context for `after-render-complete`.
-   * this allows "external" components to perform axis adjustments if necessary, e.g. `HorizontalRule`.
+   * this allows "non-series" components to perform axis adjustments if necessary, e.g. `HorizontalRule`.
 * IV: Call `postamble`.
