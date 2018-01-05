@@ -14,8 +14,6 @@ Rather than make the *legend* a component, we took the opposite approach, and ex
 
 ```
 <RelativePanel Background="{ThemeResource ApplicationPageBackgroundThemeBrush}">
-	<TextBlock x:Name="title" HorizontalAlignment="Stretch" TextAlignment="Center" Padding="4" Text="eScape LLC YACC Demo"
-		RelativePanel.AlignLeftWithPanel="True" RelativePanel.AlignTopWithPanel="True" RelativePanel.AlignRightWithPanel="True"/>
 	<StackPanel x:Name="toolbar" Orientation="Horizontal" Padding="4"
 		RelativePanel.Below="title">
 		<CheckBox x:Name="cb_yaxis_grid" Style="{StaticResource cbStyle}" Content="Value (Y) axis grid" IsChecked="True"/>
