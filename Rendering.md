@@ -42,7 +42,7 @@ and the Visual Tree related interface:
 * `IRequireEnterLeave`: place `Path`s into VT, undo the effects of *enter*
 
 ### Visual Tree
-Notice that `ChartComponent`s do not directly participate in the Visual Tree!  Recall that `Chart` owns the root of the VT, via a `Canvas` in its control template.  Instead component add the individual drawable elements required, in particular `Path` with associated `Geometry`.
+Notice that `ChartComponent`s do not directly participate in the Visual Tree!  Recall that `Chart` owns the root of the VT, via a `Canvas` in its control template.  Instead components add the individual drawable elements required, in particular `Path` with associated `Geometry`.
 
 A good example is an *Axis*.  It has several visual elements:
 
