@@ -15,7 +15,7 @@ Here is where many chart frameworks bite it!  At some point, "series" values mus
 Why is this a mistake?  Re-read the paragraph about `LayoutUpdated` up there!  Even in the case where the layout *really does* require updating, every visual element requires recomputing *new* device coordinates for the new size.  Maybe not an issue for small data sets, but there's a better way anyway.
 
 ## Transform Invariance
-Since WPF came out, we've had this awesome thing called a `Transform`.  Of course, anyone who knows about Linear Algebra (e.g. Game Programming with DirectX) has known about this for a long time.  So the "better way" is to just store the series data in its "natural" form, and adjust the `Transform` as required.
+Since WPF came out, we've had this awesome thing called a `Transform`.  Of course, anyone who knows about Linear Algebra (e.g. Game Programming with DirectX or OpenGL) has known about this for a long time.  So the "better way" is to just store the series data in its "natural" form, and adjust the `Transform` as required.
 
 Now we've avoided recalculating the entire chart when it resizes.  When the layout changes size, we just adjust the `Transform` for each component, a very fast operation.  There's even the future opportunity to *animate* it!
 
