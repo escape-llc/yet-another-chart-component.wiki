@@ -47,10 +47,9 @@ Notice that `ChartComponent`s do not directly participate in the Visual Tree!  R
 A good example is an *Axis*.  It has several visual elements:
 
 * the axis "bar" (via `Path`)
-* the grid lines (via another `Path`)
 * the list of labels (via `TextBlock`s)
 
-Notice that the grid lines are not even in the *Axis*'s rectangle!  Because `ChartComponent` gets access to the rendering areas available (its own plus the *common* area), it can place elements wherever necessary, and adjust `Transform`s as required, usually a different `Transform` for each `Path`.
+Because `ChartComponent` gets access to the rendering areas available (its own plus the *common* area), it can place elements wherever necessary, and adjust `Transform`s as required, usually a different `Transform` for each `Path`.
 
 ## Rendering Components
 The process for rendering falls into two general categories:
