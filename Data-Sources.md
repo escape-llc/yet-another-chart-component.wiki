@@ -1,6 +1,3 @@
-At first this wasn't going to exist, but now it does!
-
-## Don't be Naive
 This seems like extra work, I know!  However, the benefits are worth the extra organization.
 
 Consider the chart in the demo application (also shown on this wiki's Home page).  It's building 4 different series from the same "row" of data.  A naive strategy causes 4 *separate* traversals of the data set, one per series.  With data sources, we get only one.  Now you may correctly note: we have not really reduced the *total* number of operations.  That's true (to an extent), but it's not where the benefits lie.
