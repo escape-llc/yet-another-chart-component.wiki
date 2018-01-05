@@ -18,17 +18,32 @@ Rather than make the *legend* a component, we took the opposite approach, and ex
 		RelativePanel.AlignLeftWithPanel="True" RelativePanel.AlignTopWithPanel="True" RelativePanel.AlignRightWithPanel="True"/>
 	<StackPanel x:Name="toolbar" Orientation="Horizontal" Padding="4"
 		RelativePanel.Below="title">
-		<CheckBox x:Name="cb_yaxis_grid" Content="Value (Y) axis grid" IsChecked="True"/>
-		<Button x:Name="add_item" Margin="2,0" Content="Add Item" Click="add_item_Click"/>
-		<Button x:Name="remove_head" Margin="2,0" Content="Remove Head" Click="remove_head_Click"/>
-		<Button x:Name="add_and_remove_head" Margin="2,0" Content="Both" Click="add_and_remove_head_Click"/>
+		<CheckBox x:Name="cb_yaxis_grid" Style="{StaticResource cbStyle}" Content="Value (Y) axis grid" IsChecked="True"/>
+		<CheckBox x:Name="cb_rule_value1" Style="{StaticResource cbStyle}" Content="Value1 Avg" IsChecked="True"/>
+		<CheckBox x:Name="cb_rule_value2" Style="{StaticResource cbStyle}" Content="Value2 Avg" IsChecked="True"/>
+		<CheckBox x:Name="cb_legend" Style="{StaticResource cbStyle}" Content="Legend" IsChecked="True"/>
+		<Button x:Name="add_head" Style="{StaticResource btnStyle}" Content="+ Head" Click="add_head_Click"/>
+		<Button x:Name="add_tail" Style="{StaticResource btnStyle}" Content="+ Tail" Click="add_item_Click"/>
+		<Button x:Name="remove_head" Style="{StaticResource btnStyle}" Content="- Head" Click="remove_head_Click"/>
+		<Button x:Name="remove_tail" Style="{StaticResource btnStyle}" Content="- Tail" Click="remove_tail_Click"/>
+		<Button x:Name="add_and_remove_head" Style="{StaticResource btnStyle}" Content="- Head, + Tail" Click="add_and_remove_head_Click"/>
 	</StackPanel>
 	<yacc:Chart x:Name="chart"> ...snip... </yacc:Chart>
-	<Border Background="DarkGray" CornerRadius="4" BorderBrush="White" BorderThickness="2" Margin="0,8,8,0" RelativePanel.AlignRightWith="chart" RelativePanel.AlignTopWith="chart">
-		<ItemsControl x:Name="legend" Margin="2" Padding="2" ItemsSource="{Binding ElementName=chart,Path=LegendItems}" ItemTemplate="{StaticResource LegendItem}"/>
+	<TextBlock x:Name="title" Style="{StaticResource Title}" Text="YACC Demonstration Chart"
+		RelativePanel.AlignTopWith="chart" RelativePanel.AlignHorizontalCenterWithPanel="True"/>
+	<Image Source="ms-appx:/Assets/Square44x44Logo.scale-100.png" Style="{StaticResource Logo}"
+		RelativePanel.LeftOf="title" RelativePanel.AlignVerticalCenterWith="title" />
+	<Border Style="{StaticResource Legend}"
+		Visibility="{Binding ElementName=cb_legend,Path=IsChecked}"
+		RelativePanel.AlignRightWith="chart" RelativePanel.AlignTopWith="chart">
+		<ItemsControl x:Name="legend" Margin="2" Padding="2"
+			ItemsSource="{Binding ElementName=chart,Path=LegendItems}"
+			ItemTemplate="{StaticResource LegendItem}"/>
 	</Border>
 </RelativePanel>
 ```
+
+`Style`s omitted to protect the innocent.
 
 We took the liberty of putting a fancy `Border` around the `ItemsControl` hosting the *Legend*, and positioning everything in the `RelativePanel`.  An `ElementName` binding for `ItemsSource` and an `ItemTemplate` complete the hook-up.
 
