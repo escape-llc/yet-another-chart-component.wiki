@@ -25,10 +25,10 @@ Rendering a series is now exceedingly simple.  Just build up a `PathGeometry` or
 Well almost.  How do we get the `Transform`, what with multiple series etc.?  This is where the *Axes* come into play.
 
 ### Axes
-During processing, each *Series* tracks its *Minimum* and *Maximum* values on all axes.  At a strategic point, all *Series* limits are passed to the *Axes*, which compute the "global" limits for all series.  Come `Transform` time, they provide this back to each *Series*, so they can calculate the `Transform`s for their `Path`s etc.
+During the *data source processing pipeline*, each `Series` tracks its `Minimum` and `Maximum` values on all axes.  At a strategic point, all `Series` (and other components') limits are passed to the *Axes*, which end up with the "global" limits for all `Series`.  Come `Transform` time, they provide this back to each component, so they can calculate the `Transform`s for their `Path`s etc.
 
 ## Components
-Every `ChartComponent` subclass *should* implement (a subset of) the core "require" interfaces:
+The rendering subsystem is broken down into many small interfaces.  Every `ChartComponent` subclass *should* implement (a subset of) the core "require" interfaces:
 
 * `IRequireLayout`: claim space for rendering.
 * One of the following:
