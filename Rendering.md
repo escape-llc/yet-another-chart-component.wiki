@@ -52,22 +52,28 @@ A good example is an *Axis*.  It has several visual elements:
 Because `ChartComponent` gets access to the rendering areas available (its own plus the *common* area), it can place elements wherever necessary, and adjust `Transform`s as required, usually a different `Transform` for each `Path`.
 
 ## Rendering Components
-The process for rendering falls into two general categories:
+The process for rendering falls into these general categories:
 * a *full* render
 * a *transforms* render
+* a *component* render
 
 ### Full Render
 This executes all aspects of the layout process.
 * axes are reset
 * layout
 * data source rendering pipeline (see that page for details)
-* render/transform axes
-* transform series
+* render
+   * non-axis components first,
+   * then axis components
+* transform all components
 
 Each `ChartComponent` maintains a `Dirty` flag, which it uses to bypass re-calculations during the *render* step.  This can make a *full* render fast, if only one `ChartComponent` of many was changed.
 
 ### Transforms Render
 This is very fast, consisting of only the *transform* portion.  This render is performed when no data has changed, only the size of the `Chart`s rectangle changed.
+
+### Component Render
+A `ChartComponent` *may* provide values that are not part of the *DSRP* (like `HorizontalRule`), and how the chart is updated when this happens is optimized, i.e. "unnecessary" parts of the rendering logic are skipped.
 
 ### Contexts
 Rather than allow `ChartComponent`s to arbitrarily access Visual Tree etc. this process is carefully controlled via *Context* interfaces.  Each method of the rendering "pipeline" has a corresponding `interface` intended to provide only the necessary access.
