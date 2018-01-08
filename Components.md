@@ -14,11 +14,55 @@ and the Visual Tree related interface:
 * `IRequireEnterLeave`: obtain `Layer`, undo the effects of *enter*
 
 ## Visual Tree
-Notice that `ChartComponent`s do not directly participate in the Visual Tree!  Recall that `Chart` owns the root of the VT, via a `Canvas` in its control template.  Instead components add the individual drawable elements required, in particular `Path` with associated `Geometry`.
+The `ChartComponent`s do not directly participate in the Visual Tree.  The `Chart` owns the root of the VT, via a `Canvas` in its control template.  Components add their individual drawable elements to a `Layer`; in particular `Path` with associated `Geometry`.  The `Layer` provides a convenient "container" a component can work with.
 
 A good example is an *Axis*.  It has several visual elements:
 
 * the axis "bar" (via `Path`)
 * the list of labels (via `TextBlock`s)
 
-Because `ChartComponent` gets access to the rendering areas available (its own plus the *common* area), it can place elements wherever necessary, and adjust `Transform`s as required, usually a different `Transform` for each `Path`.
+Because `ChartComponent` gets access to the rendering areas available (its own plus the *common* area), it can place `Layers` wherever necessary, and adjust `Transform`s as required, usually a different `Transform` for each `Path`.
+
+> In order to create visual elements, a `ChartComponent` *must* implement `IRequireEnterLeave` and obtain a `Layer`.
+
+## Axis Extents
+In order to participate in the render pipeline's *axis extent transfer* phase, a component *must* implement one or both of the `IProvideXXXAxisExtents` interfaces, depending on which axes it is bound to:
+
+* a `DataSeries` is bound to both axes
+* a `HorizontalRule` is bound to the *value axis*.
+
+> A component *must* do axis extent bookkeeping while creating `Geometry`.
+
+## Series Components
+All series *must*
+
+* subclass the `DataSeries` class to be considered a series,
+* *should* implement
+   * `IDataSourceRenderer` to observe the `DataSource` values and create `Geometry`,
+   * `IRequireAfterAxesComplete` to make calculations based on axis extents,
+   * `IRequireTransforms` to adjust transforms.
+* `IRequireLayout` is *not required*, since no space is being claimed.
+
+## Axis Components
+All axes *must*
+
+* subclass `ChartComponent`,
+* implement `IChartAxis` to be considered an axis.
+* *should* implement
+   * `IRequireLayout` to claim space,
+   * `IRequireLayoutComplete` to position and size `Layer`,
+   * `IRequireRender` to generate `Geometry`,
+   * `IRequireTransforms` to adjust transforms.
+* *must not* implement
+   * `IRequireAfterAxesComplete` because when `IRequireRender` is reached, the axis extents are already finalized,
+
+## Decoration Components
+Any other visual presentation than `DataSeries` or `IChartAxis` is considered a generic *decoration*, and *must*:
+
+* subclass `ChartComponent`,
+* *should* implement
+   * `IRequireLayout` to claim space,
+   * `IRequireLayoutComplete` to position and size `Layer`,
+   * `IRequireRender` to generate `Geometry`,
+   * `IRequireAfterAxesComplete` to make calculations based on axis extents,
+   * `IRequireTransforms` to adjust transforms.
