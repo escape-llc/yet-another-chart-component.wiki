@@ -51,10 +51,11 @@ This executes all aspects of the layout process.
 * `DataSeries` transfer axis extents (`IProvideXXXAxisExtents`)
    * called after all DSRP completes
 * non-axis render (`IRequireRender`) and transfer axis extents (`IProvideXXXAxisExtents`)
-* render axis components (`IRequireRender`)
 * all-axes-finalized (`IRequireAfterAxesFinalized`)
   * called after all components transfer axis extents
   * the place to calculate based on axis `Minimum`, `Maximum` and `Range`
+* render axis components (`IRequireRender`)
+   * it's now *safe* for axes to render their visual representation
 * transform all components (`IRequireTransform`)
 
 Each `ChartComponent` maintains a `Dirty` flag, which it uses to bypass re-calculations during the *render* step.  This can make a *full* render fast, if only one `ChartComponent` of many was changed.
