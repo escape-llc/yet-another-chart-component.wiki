@@ -41,7 +41,8 @@ All series *must*
    * `IDataSourceRenderer` to observe the `DataSource` values and create `Geometry`,
    * `IRequireAfterAxesComplete` to make calculations based on axis extents,
    * `IRequireTransforms` to adjust transforms.
-* `IRequireLayout` is *not required*, since no space is being claimed.
+* *should not* implement
+   * `IRequireLayout` because the *data region* is used instead.
 
 ## Axis Components
 All axes *must*
