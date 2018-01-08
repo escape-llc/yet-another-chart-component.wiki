@@ -31,15 +31,16 @@ During the *data source processing pipeline*, each `Series` tracks its `Minimum`
 The rendering subsystem is broken down into many small interfaces.  Every `ChartComponent` subclass *should* implement (a subset of) the core "require" interfaces:
 
 * `IRequireLayout`: claim space for rendering.
+* `IRequireLayoutComplete`: be notified of final size and position.
 * One of the following:
    * `IRequireRender`: create `Geometry` for *non-series* components (e.g. *decorations*).
    * `IDataSourceRenderer`: hooks into `DataSource` rendering pipeline.
-* `IRequireAfterRenderComplete`: adjust axes from within `DataSource` rendering pipeline (e.g. `HorizontalRule`).
+* `IRequireAfterAxesFinalized`: be notified when axis-limit transfer for all components is completed.
 * `IRequireTransforms`: adjust `Path` geometry `Transform`s based on current size.
 
 and the Visual Tree related interface:
 
-* `IRequireEnterLeave`: place `Path`s into VT, undo the effects of *enter*
+* `IRequireEnterLeave`: obtain `Layer`, undo the effects of *enter*
 
 ### Visual Tree
 Notice that `ChartComponent`s do not directly participate in the Visual Tree!  Recall that `Chart` owns the root of the VT, via a `Canvas` in its control template.  Instead components add the individual drawable elements required, in particular `Path` with associated `Geometry`.
@@ -57,14 +58,23 @@ The process for rendering falls into these general categories:
 * a *transforms* render
 * a *component* render
 
+### Layers
+A component's access to the Visual Tree is controlled via a `Layer`.  Rather than add visual elements ad hoc, they are managed through this proxy.
+
 ### Full Render
 This executes all aspects of the layout process.
-* axes are reset
+* axes are reset (to `NaN`)
 * layout
+   * components can "claim" space on the chart's `Rect`
+* layout-complete
+   * called after all layout is finalized
 * data source rendering pipeline (see that page for details)
-* render
+* render and transfer axis limits
    * non-axis components first,
    * then axis components
+* all-axes-finalized
+  * called after all components transfer axis limits
+  * the place to calculate based on axis `Minimum`, `Maximum` and `Range`
 * transform all components
 
 Each `ChartComponent` maintains a `Dirty` flag, which it uses to bypass re-calculations during the *render* step.  This can make a *full* render fast, if only one `ChartComponent` of many was changed.
@@ -73,7 +83,7 @@ Each `ChartComponent` maintains a `Dirty` flag, which it uses to bypass re-calcu
 This is very fast, consisting of only the *transform* portion.  This render is performed when no data has changed, only the size of the `Chart`s rectangle changed.
 
 ### Component Render
-A `ChartComponent` *may* provide values that are not part of the *DSRP* (like `HorizontalRule`), and how the chart is updated when this happens is optimized, i.e. "unnecessary" parts of the rendering logic are skipped.
+A `ChartComponent` *may* provide "dynamic" values that are not part of the *DSRP* (like `HorizontalRule`), and how the chart is updated when this happens is optimized, i.e. "unnecessary" parts of the rendering logic are skipped.
 
 ### Contexts
 Rather than allow `ChartComponent`s to arbitrarily access Visual Tree etc. this process is carefully controlled via *Context* interfaces.  Each method of the rendering "pipeline" has a corresponding `interface` intended to provide only the necessary access.
