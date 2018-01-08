@@ -19,38 +19,16 @@ Since WPF came out, we've had this awesome thing called a `Transform`.  Of cours
 
 Now we've avoided recalculating the entire chart when it resizes.  When the layout changes size, we just adjust the `Transform` for each component, a very fast operation.  There's even the future opportunity to *animate* it!
 
-### Series
 Rendering a series is now exceedingly simple.  Just build up a `PathGeometry` or whatever in *actual values* from the data, and attach to a `Path` and voila!
 
 Well almost.  How do we get the `Transform`, what with multiple series etc.?  This is where the *Axes* come into play.
 
-### Axes
-During the *data source processing pipeline*, each `Series` tracks its `Minimum` and `Maximum` values on all axes.  At a strategic point, all `Series` (and other components') limits are passed to the *Axes*, which end up with the "global" limits for all components.  Come `Transform` time, they provide this back to each component, so they can calculate the `Transform`s for their `Path`s etc.
+## Axis Extent Transfer
+Rather than "push" axis updates on every value observed, the rendering pipeline "pulls" them at appropriate points.
 
-## Components
-The rendering subsystem is broken down into many small interfaces.  Every `ChartComponent` subclass *should* implement (a subset of) the core "require" interfaces:
+During the "render" step (either `IDataSourceRenderer` or `IRequireRender`), each `ChartComponent` internally tracks its `Minimum` and `Maximum` values on all axes (it participates in).  At strategic points, rendered `ChartComponents` extents are passed to the *Axes* (via `IProvideXXXAxisExtents`), which then end up with the "global" extents for all components.
 
-* `IRequireLayout`: claim space for rendering.
-* `IRequireLayoutComplete`: be notified of final size and position.
-* One of the following:
-   * `IRequireRender`: create `Geometry` for *non-series* components (e.g. *decorations*).
-   * `IDataSourceRenderer`: hooks into `DataSource` rendering pipeline.
-* `IRequireAfterAxesFinalized`: be notified when axis-limit transfer for all components is completed.
-* `IRequireTransforms`: adjust `Path` geometry `Transform`s based on current size.
-
-and the Visual Tree related interface:
-
-* `IRequireEnterLeave`: obtain `Layer`, undo the effects of *enter*
-
-### Visual Tree
-Notice that `ChartComponent`s do not directly participate in the Visual Tree!  Recall that `Chart` owns the root of the VT, via a `Canvas` in its control template.  Instead components add the individual drawable elements required, in particular `Path` with associated `Geometry`.
-
-A good example is an *Axis*.  It has several visual elements:
-
-* the axis "bar" (via `Path`)
-* the list of labels (via `TextBlock`s)
-
-Because `ChartComponent` gets access to the rendering areas available (its own plus the *common* area), it can place elements wherever necessary, and adjust `Transform`s as required, usually a different `Transform` for each `Path`.
+Come `AfterAxesFinalized` and `Transform` time, they provide this back to each component, so they can perform calculations based on the axes `Minimum` `Maximum` and `Range`.
 
 ## Rendering Components
 The process for rendering falls into these general categories:
@@ -64,18 +42,20 @@ A component's access to the Visual Tree is controlled via a `Layer`.  Rather tha
 ### Full Render
 This executes all aspects of the layout process.
 * axes are reset (to `NaN`)
-* layout
+* layout (`IRequireLayout`)
    * components can "claim" space on the chart's `Rect`
-* layout-complete
+* layout-complete (`IRequireLayoutComplete`)
    * called after all layout is finalized
-* data source rendering pipeline (see that page for details)
-* render and transfer axis limits
-   * non-axis components first,
-   * then axis components
-* all-axes-finalized
-  * called after all components transfer axis limits
+* data source rendering pipeline (DSRP)
+   * render (`IDataSourceRenderer`)
+* `DataSeries` transfer axis extents (`IProvideXXXAxisExtents`)
+   * called after all DSRP completes
+* non-axis render (`IRequireRender`) and transfer axis extents (`IProvideXXXAxisExtents`)
+* render axis components (`IRequireRender`)
+* all-axes-finalized (`IRequireAfterAxesFinalized`)
+  * called after all components transfer axis extents
   * the place to calculate based on axis `Minimum`, `Maximum` and `Range`
-* transform all components
+* transform all components (`IRequireTransform`)
 
 Each `ChartComponent` maintains a `Dirty` flag, which it uses to bypass re-calculations during the *render* step.  This can make a *full* render fast, if only one `ChartComponent` of many was changed.
 
