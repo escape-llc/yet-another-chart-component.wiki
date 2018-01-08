@@ -45,6 +45,7 @@ This executes all aspects of the layout process.
 * layout (`IRequireLayout`)
    * components can "claim" space on the chart's `Rect`
 * layout-complete (`IRequireLayoutComplete`)
+   * this is when the *data region* `Rect` is determined
    * called after all layout is finalized
 * data source rendering pipeline (DSRP)
    * render (`IDataSourceRenderer`)
