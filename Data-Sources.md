@@ -24,7 +24,7 @@ A `IDataSourceRenderer` has these methods:
 * `render-complete`: all values were seen by all Renderers.
 * `postamble`: finalize calculations and commit drawing objects.
 
-After this completes, Data Source processing is over, and the rest of the "higher-level" rendering process takes over, by calling `Transform` etc.
+After this completes, the pipeline has ended, and the rest of the "higher-level" rendering process takes over; see [Rendering](Rendering) for more information.
 
 ### Algorithm
 The Data Source rendering pipeline organizes into "phases":
