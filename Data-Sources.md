@@ -38,4 +38,5 @@ The Data Source rendering pipeline organizes into "phases":
    * Create additional `Geometry` based on having seen all values.
 * IV: Call `postamble`.
    * Perform final "adjustments" on `Path` and/or `Geometry`.
+   * Make `Path` and/or `Geometry` held in the *state* available to the rest of the component.
    * Dispose of any `IDisposable` used in the *state*.
