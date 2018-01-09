@@ -34,9 +34,7 @@ The Data Source rendering pipeline organizes into "phases":
 * II: For each data item, call `render`.
    * Construct `Path` and `Geometry` instances as required.
    * Cache information (if necessary) to use during `postamble`.
-* IIIa: Call `render-complete`.
+* III: Call `render-complete`.
    * Propagate limit information to *axes*.
-* IIIb: Call back on context for `after-render-complete`.
-   * This allows "non-series" components propagate *axis limits* if necessary, e.g. `HorizontalRule`.
 * IV: Call `postamble`.
    * Perform final "adjustments" on `Path` and/or `Geometry` that depended on *axis limits* being finalized.
