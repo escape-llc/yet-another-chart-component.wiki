@@ -13,11 +13,12 @@ This documentation wiki is tied to the **current commit**, and not the **current
 
 # Goals
 * XAML-oriented chart components.
-* Entire chart renders into a single `Canvas` using `Path`, `Geometry` etc.
+* Entire chart renders into a small number of `Canvas` using `Path`, `Geometry` etc.
 * Minimal reprocessing of series data.
 * Efficient resize behavior via transforms.
 * Independent data sources and series components.
 * "A la carte" visuals composition.
+* Rely on the XAML `Style` system for visual attributes.
 * Simple to use!
 
 # The Demo Chart
