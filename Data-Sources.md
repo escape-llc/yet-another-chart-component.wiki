@@ -35,6 +35,7 @@ The Data Source rendering pipeline organizes into "phases":
    * Construct `Path` and `Geometry` instances as required.
    * Cache information (if necessary) to use during `postamble`.
 * III: Call `render-complete`.
-   * Propagate limit information to *axes*.
+   * Create additional `Geometry` based on having seen all values.
 * IV: Call `postamble`.
-   * Perform final "adjustments" on `Path` and/or `Geometry` that depended on *axis limits* being finalized.
+   * Perform final "adjustments" on `Path` and/or `Geometry`.
+   * Dispose of any `IDisposable` used in the *state*.
