@@ -37,26 +37,25 @@ Let's get started!  Here is the chart from the demo application (in the solution
 		<yacc:DataSource x:Name="data" Items="{Binding Data}"/>
 	</yacc:Chart.DataSources>
 	<yacc:Chart.Components>
-		<yacc:Background Fill="{StaticResource series-background}"/>
-		<yacc:CategoryAxis x:Name="xaxis" Side="Bottom" AxisFill="Red"
+		<yacc:Background PathStyle="{StaticResource Bkg}"/>
+		<yacc:CategoryAxis x:Name="xaxis" Side="Bottom" PathStyle="{StaticResource Axes}"
 			LabelStyle="{StaticResource CategoryAxisLabel}" />
 		<yacc:HorizontalRule ValueAxisName="yaxis" Value="{Binding Value1Average}"
-			Stroke="LightCyan" StrokeThickness="3"
+			PathStyle="{StaticResource Rule_v1}"
 			Visibility="{Binding ElementName=cb_rule_value1, Path=IsChecked, Converter={StaticResource b2v}}" />
-		<yacc:ColumnSeries DataSourceName="data" ValuePath="Value1" CategoryLabelPath="Label"
-			Title="Value 1 Bar" ValueAxisName="yaxis" CategoryAxisName="xaxis"
-			Stroke="DarkOrchid" Fill="{StaticResource blue-to-green}" BarOffset=".25" BarWidth=".25" />
-		<yacc:ColumnSeries DataSourceName="data" ValuePath="Value2"
-			Title="Value 2 Bar" ValueAxisName="yaxis" CategoryAxisName="xaxis"
-			Stroke="DarkOrchid" Fill="{StaticResource green-to-blue}" BarOffset=".5" BarWidth=".25" />
-		<yacc:LineSeries DataSourceName="data" ValuePath="Value2" Title="Value 2 Line"
+		<yacc:ColumnSeries x:Name="colv1" DataSourceName="data" ValuePath="Value1" CategoryLabelPath="Label" ClipToDataRegion="True"
+			Title="Value 1 Bar" ValueAxisName="yaxis" CategoryAxisName="xaxis" EnableDebugPaths="True"
+			PathStyle="{StaticResource Column_v1}" BarOffset=".25" BarWidth=".25" />
+		<yacc:ColumnSeries x:Name="colv2" DataSourceName="data" ValuePath="Value2"
+			Title="Value 2 Bar" ValueAxisName="yaxis" CategoryAxisName="xaxis" ClipToDataRegion="True"
+			PathStyle="{StaticResource Column_v2}" BarOffset=".5" BarWidth=".25" />
+		<yacc:LineSeries x:Name="linev2" DataSourceName="data" ValuePath="Value2" Title="Value 2 Line"
 			ValueAxisName="yaxis" CategoryAxisName="xaxis" CategoryAxisOffset=".375"
-			ClipToDataRegion="False" Stroke="Green" StrokeThickness="5"
-			StrokeLineJoin="Round" StrokeStartLineCap="Round" StrokeEndLineCap="Round" />
+			ClipToDataRegion="False" PathStyle="{StaticResource Line_v2}" />
 		<yacc:MarkerSeries DataSourceName="data"
 			ValuePath="Value1" Title="Value 1 Marker"
 			ValueAxisName="yaxis" CategoryAxisName="xaxis"
-			MarkerOffset=".625" Stroke="Red" Fill="Blue">
+			MarkerOffset=".625"  MarkerWidth=".25" PathStyle="{StaticResource Marker_v1}">
 			<yacc:MarkerSeries.MarkerTemplate>
 				<DataTemplate>
 					<!-- Center and RadiusY are calculated based on current size -->
@@ -65,11 +64,11 @@ Let's get started!  Here is the chart from the demo application (in the solution
 			</yacc:MarkerSeries.MarkerTemplate>
 		</yacc:MarkerSeries>
 		<yacc:HorizontalRule ValueAxisName="yaxis" Value="{Binding Value2Average}"
-			Stroke="LightBlue" StrokeThickness="3"
+			PathStyle="{StaticResource Rule_v2}"
 			Visibility="{Binding ElementName=cb_rule_value2, Path=IsChecked, Converter={StaticResource b2v}}" />
-		<yacc:ValueAxis x:Name="yaxis" Side="Left" AxisFill="Red"
+		<yacc:ValueAxis x:Name="yaxis" Side="Left" PathStyle="{StaticResource Axes}"
 			LabelStyle="{StaticResource ValueAxisLabel}" LabelFormatString="F1" />
-		<yacc:ValueAxisGrid ValueAxisName="yaxis" Stroke="Gray"
+		<yacc:ValueAxisGrid ValueAxisName="yaxis" PathStyle="{StaticResource Grid}"
 			Visibility="{Binding ElementName=cb_yaxis_grid, Path=IsChecked, Converter={StaticResource b2v}}" />
 	</yacc:Chart.Components>
 </yacc:Chart>
@@ -86,7 +85,7 @@ One thing to notice is liberal use of `x:Name` attributes to "name" things.  Thi
 
 Connecting to data source values is via the "member path" binding syntax.  These properties end in `Path`.
 
-Customizing visuals of "complex" elements, e.g. a `TextBlock` axis label, use `Style` objects.  These properties end in `Style`.  Typically the component overrides certain properties that *must* be calculated, e.g. the width or height of a `TextBlock` and cannot be styled.
+Customizing visuals of "complex" elements, e.g. a geometry `Path` or a `TextBlock` axis label, use `Style` objects.  These properties end in `Style`.  Typically the component overrides certain properties that *must* be calculated, e.g. the width or height of a `TextBlock` and cannot be styled.
 
 ## Data
 You likely have the data in one or more collections, ideally an `IList` or other `IEnumerable`.  These go into the `yacc:Chart.DataSources` collection.  Each `yacc:DataSource` element refers to a collection via *data binding*.
@@ -197,4 +196,4 @@ Notice we are not using a "scaled" X-axis, but rather a "category" X-axis, which
 ## Screen Shot
 
 And this is what we currently get from the above XAML and code:
-![yacc demo screen shot](http://escape-technology-llc.com/mobile/wp-content/gallery/main/yacc-chart-demo-6.png)
+![yacc demo screen shot](http://escape-technology-llc.com/mobile/wp-content/gallery/main/yacc-chart-demo-7.png)
