@@ -15,7 +15,7 @@ In the "graphics" realm everything is laid out using square matrices for transfo
 This whole thing creates *affine transformations* and *homogeneous coordinates* amenable to the linear algebra of geometric transformations.
 
 ## Back to the `Matrix`
-The `Matrix` is an "abbreviated" version of the *2D affine transform matrix*.  It only stores the *first two columns* of the 3-by-3 matrix, because the third column is always (0 0 1).  And **even cooler** this holds true during multiplication; the third column *magically cancels out* to (0 0 1)!
+The `Matrix` is an "abbreviated" version of the *2D affine transform matrix*.  It only stores the *first two columns* of the 3-by-3 matrix, because the third column is always (0 0 1).  And **even cooler** this holds true during multiplication (and inversion); the third column *magically cancels out* to (0 0 1)!
 
 ### Breakdown
 There are two "general" components to the transformation:
