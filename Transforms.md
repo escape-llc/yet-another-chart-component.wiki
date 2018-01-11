@@ -3,6 +3,8 @@ This page is mostly so I can remember the Linear Algebra used in this package.
 ## The `Matrix`
 Let's start with this thing, which is a `struct` not a `class`, which has subtle semantics in C#.  Simply treat them as immutable things that are equal by "content" not reference.
 
+We'll come back to this after a brief detour into linear algebra.
+
 ## The Algebra
 In the "graphics" realm everything is laid out using square matrices for transforms, and column vectors for coordinates.  This coordinate system is extended *by one column* of a specific format, and also in the coordinate.
 
@@ -23,10 +25,14 @@ There are two "general" components to the transformation:
 
 The *translation* component is actually the reason for the extra column!
 
+The *scale* components are `M11` and `M22`.
+
 ## XAML Transforms
 The XAML subsystem has tons of support for transforms, e.g. `TranslateTransform` etc.  These are great when you are on the UI thread, because *they require the UI thread* or you get `Exception`.
 
 In spite of this, we still implemented `Matrix` multiplication (it's easy) for use in background tasks and test cases.
+
+> Remember all of this operates within a UI object (usually a `Canvas`) with its own `RenderTransform`, all the way up.
 
 ### Animating XAML Transforms
 In spite of all the amazing `Matrix` support, you *cannot animate `MatrixTransform`*!  Now this might sound like a bummer, but remember that these transforms *compose* so a rotate/scale/translate individually create the same transform as the one of them multiplied together.
@@ -43,3 +49,56 @@ Those familiar with graphics programming know about the linear algebra equation 
 As an aside, we don't use the `V` matrix; assume it's the *identity matrix*.
 
 Take your coordinates in a column (1x3) vector and multiply, and you get the final "device" coordinate as a column vector.
+
+### Projection
+Let's start at the "end" of the pipeline.  This matrix encodes the size and position of the final area to render into.  It's easy to set up:
+
+* M11: width
+* M22: height
+* OffsetX: left
+* OffsetY: top
+
+The *output* of this matrix is going to be "device" coordinates.  Recall that by default, XAML coordinates has origin in the upper-left, and the y-axis goes "down" as the value increases.
+
+So now, what is the *input* to this matrix?  It clearly has to be in different units, or this wouldn't be a *transform*!  The input unit is this yummy thing called *normalized device coordinates* or **NDC**.  This is where everything is normalized to the interval [0,1].
+
+So to feed this matrix:
+
+* (0,0) maps to (left, top)
+* (1,1) maps to (left+width, top+height)
+
+Pretty simple!
+
+### View
+There is often an intermediate layer for "windowing" over the world coordinate space, called the *view*.  We have conveniently set this to the *identity matrix* which means it can be left out of calculations.
+
+### Model (World)
+When processing the data in a chart, we are in *world coordinates* and specifically within some *bounding box* of this space, as determined by the axis extents.
+
+How do we set up this matrix?  The *input* is, well, *world* coordinates.
+
+What about the *output*?  We know from the previous section, that we need **NDC** to feed the `P` matrix, so what does this mean?  To output **NDC**, the `M` matrix must form a *basis*, which means that the vector components for each axis must have *length equal one*.
+
+* M11 = 1/xaxis.Range
+* M22 = -1/yaxis.Range
+* OffsetX = -xaxis.Minimum/xaxis.Range
+* OffsetY = yaxis.Maximum/yaxis.Range
+
+We *normalize* everything by dividing by the "length" of the axis (the `Range` property), including the *offsets*.
+
+Of special note:
+* we "invert" the y-axis, by multiplying `M22` and `OffsetY` by `-1`
+   * some will recognize this as the *y-up* vector, e.g. *OpenGL*
+* we have to account for the "start" of each axis in the offsets
+
+So to feed this matrix:
+
+* (xaxis.Min, yaxis.Max) maps to (0, 0)
+* (xaxis.Max, yaxis.Min) maps to (1, 1)
+
+All set for the `P` matrix!
+
+### Additional Transforms
+This is now the basis for additional "local transforms" like *markers* etc. that can draw in their own coordinate systems.  These additional transforms go on the "front" of the matrix "pipeline": `Mk` * `M` * `P` is the equation, `Mk` being a transform for the marker.
+
+Just remember these must also be *normalized vectors* because everything to the "left" of `P` is **NDC**.
