@@ -102,3 +102,30 @@ All set for the `P` matrix!
 This is now the basis for additional "local transforms" like *markers* etc. that can draw in their own coordinate systems.  These additional transforms go on the "front" of the matrix "pipeline": `Mk` * `M` * `P` is the equation, `Mk` being a transform for the marker.
 
 Just remember these must also be *normalized vectors* because everything to the "left" of `P` is **NDC**.
+
+## Going in Reverse
+So how do we go "backwards" through these transformations?  Is it even possible?  For example, taking some DC and turning them into world coordinates, to determine where a *click* occurred.  This in turn can be used to select an "object".
+
+We can indeed run "reverse" transforms by using *matrix inversion*, and running those coordinates through that matrix.
+
+### Example: DC to WC
+Take our "combined" MVP matrix, and *invert it*.  The XAML `Transform` classes have the `Inverse` property to conveniently provide this, or you can use `MatrixSupport.Invert(Matrix)` in our package.
+
+> DC * Inv(MVP) = WC
+
+### Example: `P` Matrix Inversion
+The following test case demonstrates how to "round trip" coordinates through just the `P` matrix, which as you recall, takes in **NDC** and outputs **DC**:
+
+	[TestMethod]
+	public void Matrix_Inverse_Projection() {
+		var point = Projection.Transform(Origin);
+		Assert.AreEqual(Bounds.Left, point.X, "X failed");
+		Assert.AreEqual(Bounds.Top, point.Y, "Y failed");
+		var invproj = MatrixSupport.Invert(Projection);
+		TestContext.WriteLine($"proj {Projection}  inv {invproj}");
+		var ppoint = invproj.Transform(point);
+		Assert.AreEqual(Origin.X, ppoint.X, "X failed");
+		Assert.AreEqual(Origin.Y, ppoint.Y, "Y failed");
+	}
+
+As you can see the *matrix inverse* of `P` takes in **DC** and outputs **NDC** and these values agree.
