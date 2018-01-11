@@ -46,7 +46,7 @@ Those familiar with graphics programming know about the linear algebra equation 
 * `V` is for _view_
 * `P` is for _projection_
 
-As an aside, we don't use the `V` matrix; assume it's the *identity matrix*.
+> We don't (currently) use the `V` matrix; assume it's the *identity matrix*.
 
 Take your coordinates in a column (1x3) vector and multiply, and you get the final "device" coordinate as a column vector.
 
