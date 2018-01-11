@@ -25,7 +25,7 @@ There are two "general" components to the transformation:
 
 The *translation* component is actually the reason for the extra column!
 
-The *scale* components are `M11` and `M22`.
+The *scale* components are `M11` and `M22`.  When there's no *rotation* `M12` and `M21` are both `0`.
 
 ## XAML Transforms
 The XAML subsystem has tons of support for transforms, e.g. `TranslateTransform` etc.  These are great when you are on the UI thread, because *they require the UI thread* or you get `Exception`.
