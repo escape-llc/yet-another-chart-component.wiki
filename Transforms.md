@@ -3,19 +3,37 @@ This page is a general introduction to graphics programming, as it applies to UW
 ## The `Matrix`
 Let's start with this thing, which is a `struct` not a `class`.  This has subtle semantics in C#.  Simply treat them as immutable things that are "copied" and equate by member-wise comparison, not reference.
 
-We'll come back to this after a brief detour into linear algebra.
+For example, the code in the `if` will never execute:
+
+````
+if(SomeMatrix ==  null) {
+// matrix was not initialized
+}
+````
+This fails *precisely because* `Matrix` is **not** a reference type (a `class`).
+
+Instead you need some syntax that may be unfamiliar some:
+
+````
+if(SomeMatrix ==  default(Matrix)) {
+// matrix was not initialized
+}
+````
+The `default` keyword produces the "default" value for **all types**, which for `Matrix` is `0,0,0,0,0,0` and not `null` (the default for **reference types**).
+
+We'll return to `Matrix`, after a brief detour into linear algebra.
 
 ## The Algebra
-In the "graphics" realm everything is laid out using square matrices for transforms, and column vectors for coordinates.  This coordinate system is extended *by one column* of a specific format, and also in the coordinate.
+In the "graphics" realm, the math uses square matrices for transforms, and column vectors for coordinates.  This coordinate system is extended *by one column* of a specific format, and also in the coordinate.
 
 * In 2 dimensions the extension is (0 0 1) and the coordinate (x y 1).
 * In 3 dimensions the extension is (0 0 0 1) and the coordinate (x y z 1).
-* Sometimes the coordinate component is called `w` and can be other values.
+* Sometimes the coordinate component is called `w` and can be other values (but **not** in XAML).
 
 This whole thing creates *affine transformations* and *homogeneous coordinates* amenable to the linear algebra of geometric transformations.
 
-## Back to the `Matrix`
-The `Matrix` is an "abbreviated" version of the *2D affine transform matrix*.  It only stores the *first two columns* of the 3-by-3 matrix, because the third column is always (0 0 1).  And **even cooler** this holds true during multiplication (and inversion); the third column *magically cancels out* to (0 0 1)!
+## Back to The `Matrix`
+The `Matrix` is an "abbreviated" version of the *2D affine transform matrix*.  It only stores the *first two columns* of the 3-by-3 matrix, because the third column is always (0 0 1).  And **even cooler**: this holds true for multiplication *and* inversion; the third column *magically cancels out* to (0 0 1)!
 
 ### Breakdown
 There are two "general" components to the transformation:
@@ -30,14 +48,14 @@ The *scale* components are `M11` and `M22`.  When there's no *rotation* `M12` an
 ## XAML Transforms
 The XAML subsystem has tons of support for transforms, e.g. `TranslateTransform` etc.  These are great when you are on the UI thread, because *they require the UI thread* or you get `Exception`.
 
-In spite of this, we still implemented `Matrix` multiplication (it's easy) for use in background tasks and test cases.
+In spite of this, we still implemented `Matrix` multiplication and inversion (it's easy) for use in background tasks and test cases.
 
 > Remember all of this operates within a UI object (usually a `Canvas`) with its own `RenderTransform`, all the way up.
 
 ### Animating XAML Transforms
 In spite of all the amazing `Matrix` support, you *cannot animate `MatrixTransform`*!  Now this might sound like a bummer, but remember that these transforms *compose* so a rotate/scale/translate individually create the same transform as the one of them multiplied together.
 
-If you are animating, it is best to keep "key" components of a transform *pipeline* expressed by `ScaleTransform` et al, so you can animate those.
+> If you are animating, it is best to keep "key" components of a transform *pipeline* expressed by `ScaleTransform` et al, so you can animate those.
 
 ## Rendering
 Those familiar with graphics programming know about the linear algebra equation for rendering: `MVP` where each letter is a 3x3 affine transformation matrix:
@@ -49,6 +67,8 @@ Those familiar with graphics programming know about the linear algebra equation 
 > We don't (currently) use the `V` matrix; assume it's the *identity matrix*.
 
 Take your coordinates in a column (1x3) vector and multiply, and you get the final "device" coordinate as a column vector.
+
+> **Important**: remember that matrix multiplication is *not commutative*!
 
 ### Projection
 Let's start at the "end" of the pipeline.  This matrix encodes the size and position of the final area to render into.  It's easy to set up:
@@ -84,12 +104,11 @@ What about the *output*?  We know from the previous section, that we need **NDC*
 * OffsetX = -xaxis.Minimum/xaxis.Range
 * OffsetY = yaxis.Maximum/yaxis.Range
 
-We *normalize* everything by dividing by the "length" of the axis (the `Range` property), including the *offsets*.
-
 Of special note:
-* we "invert" the y-axis, by multiplying `M22` and `OffsetY` by `-1`
-   * some will recognize this as the *y-up* vector, e.g. *OpenGL*
-* we have to account for the "start" of each axis in the offsets
+* *Normalize* everything by dividing by the "length" of the axis (the `Range` property), including the *offsets*.
+* *Invert* the y-axis, by multiplying `M22` and `OffsetY` by `-1`.
+   * Also known as the *y-up* vector, e.g. *OpenGL*.
+* Account for the "start" of each axis in the offsets.
 
 So to feed this matrix:
 
