@@ -1,4 +1,4 @@
-This page is mostly so I can remember the Linear Algebra used in this package.
+This page is a general introduction to graphics programming, as it applies to UWP XAML.
 
 ## The `Matrix`
 Let's start with this thing, which is a `struct` not a `class`, which has subtle semantics in C#.  Simply treat them as immutable things that are equal by "content" not reference.
