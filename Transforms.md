@@ -1,7 +1,7 @@
 This page is a general introduction to graphics programming, as it applies to UWP XAML.
 
 ## The `Matrix`
-Let's start with this thing, which is a `struct` not a `class`, which has subtle semantics in C#.  Simply treat them as immutable things that are equal by "content" not reference.
+Let's start with this thing, which is a `struct` not a `class`, which has subtle semantics in C#.  Simply treat them as immutable things that are "copied" and equate by member-wise comparison, not reference.
 
 We'll come back to this after a brief detour into linear algebra.
 
