@@ -5,6 +5,7 @@ The rendering subsystem is broken down into many small interfaces.  Every `Chart
 * One of the following:
    * `IRequireRender`: create `Geometry` for *non-series* components (e.g. *decorations* and *axes*).
    * `IDataSourceRenderer`: hooks into `DataSource` rendering pipeline (DSRP).
+   * `IProvideDataSourceRenderer`: indirectly provide an instance of `IDataSourceRenderer'.
 * `IRequireAfterAxesFinalized`: be notified when axis-extent transfer for all components is completed.
    * *Must not* be implemented by `IChartAxis` components.
 * `IRequireTransforms`: adjust `Path` geometry `Transform`s based on current size.
