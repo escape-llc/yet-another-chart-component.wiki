@@ -106,7 +106,7 @@ Because the order of the components is the order of drawing, the demo `Chart` ha
 Don't like that ordering?  You have complete freedom to "play" with stacking order until the desired result is achieved.
 
 ## View Model
-Data access is straightforward; see below for some C#!  The `DataSource` is biased toward "instance" data, like the properties of a `class` (see below).  This encourages collecting the chart's values into a single instance, rather than having "parallel arrays" of single values, though that is also supported.
+Data access is straightforward; see below for some C#!  The `DataSource` is biased toward "instance" data, like the properties of a `class` (see below).  This encourages collecting the chart's values into a single instance.
 
 The (primitive) View Model classes from the demo application:
 
