@@ -54,4 +54,4 @@ Again examples from the demo chart:
 There are certain calculated values where the `ChartComponent` subclass "overrides" and you cannot style, e.g. the `Width` of a `TextBlock`, and its `Canvas` attached properties.
 
 ## Default Styles
-There is currently little support for "default" styles; failing to supply a `Style` may cause an apparent "failure" to draw, but the drawing is actually *invisible*.
+There is a `Theme` component for "default" styles; failing to supply a `Style` will cause components to "fall back" to styles defined in the `Theme`.  There is a *default theme* hard-coded into the `generic.xaml` of the package, and you can define your own `Theme` in XAML and apply it to the `Chart.Theme` property via `StaticResource` etc.
