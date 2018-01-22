@@ -75,7 +75,7 @@ The `DataSource` machinery is biased toward keeping as much data as possible in 
 
 This also makes it easier to keep the data "lined up" on the category (X) axis and axis labels.
 
-### Missing Data
+## Missing Data
 You can create "holes" in the chart by using `double.NaN` as the value, and no geometry will render for that data point.
 
 ## Calculated Data
