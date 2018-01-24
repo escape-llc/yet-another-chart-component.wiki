@@ -13,6 +13,7 @@ This documentation wiki is tied to the **current commit**, and not the **current
 
 # Goals
 * XAML-oriented chart components.
+* View Model friendly.
 * Entire chart renders into a small number of `Canvas` using `Path`, `Geometry` etc.
 * Minimal reprocessing of series data.
 * Efficient resize behavior via transforms.
@@ -22,11 +23,11 @@ This documentation wiki is tied to the **current commit**, and not the **current
 * Simple to use!
 
 # The Demo Chart
-Let's get started!  Here is the chart from the demo application (in the solution).  This chart has lots going on:
+Let's get started!  Here is a chart from the demo application (in the solution).  This chart has lots going on:
 
 * a *data source*
 * four *series* depicting two values (two series for each value)
-* two *horizontal rules* displaying computed values (average)
+* a *horizontal band* "bracketing" two computed values (average)
 * X and Y *axes*
 * other *decorations*
 
@@ -83,11 +84,11 @@ That seems quite verbose just to "make a chart", but the amount of flexibility p
 
 In YACC, everything is a "component", and you simply "stack" the components from back-to-front to build up the presentation.
 
-One thing to notice is liberal use of `x:Name` attributes to "name" things.  This is used as a simple way to "connect" components to each other, e.g. series and axes, series and data sources.  These properties end in `Name`.
+Notice the liberal use of the `x:Name` attribute to "name" things.  This is used as a simple way to "connect" components to each other, e.g. series and axes, series and data sources.  These properties end in `Name`.
 
 Connecting to data source values is via the "member path" binding syntax.  These properties end in `Path`.
 
-Customizing visuals of "complex" elements, e.g. a geometry `Path` or a `TextBlock` axis label, use `Style` objects.  These properties end in `Style`.  Typically the component overrides certain properties that *must* be calculated, e.g. the width or height of a `TextBlock` and cannot be styled.
+Customizing visuals of "complex" elements, e.g. a series `Path` or a `TextBlock` axis label, use `Style` objects.  These properties end in `Style`.  Typically the component overrides certain properties that *must* be calculated, e.g. the width or height of a `TextBlock`; these cannot be styled.
 
 ## Data
 You likely have the data in one or more collections, ideally an `IList` or other `IEnumerable`.  These go into the `yacc:Chart.DataSources` collection.  Each `yacc:DataSource` element refers to a collection via *data binding*.
@@ -99,15 +100,14 @@ Because the order of the components is the order of drawing, the demo `Chart` ha
 
 * The value axis grid lines *overlay* all other elements.
 * The dreamy gradient background is *behind* all other elements.
-* The *Value 1 Avg* rule is *behind* all the series (but not the background).
-* The *Value 2 Avg* rule *overlays* of all the series (but not the grid lines).
+* The *Value 1-2 Avg* band *overlays* of all the series (but not the grid lines).
 * The `MarkerSeries` *overlays* the second `ColumnSeries`.
 * The `LineSeries` is *between* the second `ColumnSeries` and the `MarkerSeries`.
 
 Don't like that ordering?  You have complete freedom to "play" with stacking order until the desired result is achieved.
 
 ## View Model
-Data access is straightforward; see below for some C#!  The `DataSource` is biased toward "instance" data, like the properties of a `class` (see below).  This encourages collecting the chart's values into a single instance.
+Data access is straightforward; see below for some C#!  There's also lots of code in the demo application.  The `DataSource` is biased toward "instance" data, like the properties of a `class` (see below).  This encourages collecting the chart's values into a single instance.
 
 The (primitive) View Model classes from the demo application:
 
@@ -175,6 +175,8 @@ public class ViewModel : INotifyPropertyChanged {
 }
 ```
 This is yucky (I know)!  Just for the sake of example.  Comments removed for brevity.
+
+> The demo application now uses classes from our *core package* `eScapeLLC.UWP.Core` on [nuget.org](https://www.nuget.org/profiles/escape-technology-llc) to make building it easier.
 
 Page setup just assigns the initialized VM to `Page.DataContext` and our work here is done!
 
