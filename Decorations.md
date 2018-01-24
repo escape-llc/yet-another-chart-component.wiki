@@ -14,18 +14,19 @@ Rather than make the *legend* a component, we took the opposite approach, and ex
 
 ```
 <RelativePanel Background="{ThemeResource ApplicationPageBackgroundThemeBrush}">
-	<StackPanel x:Name="toolbar" Orientation="Horizontal" Padding="4"
-		RelativePanel.Below="title">
-		<CheckBox x:Name="cb_yaxis_grid" Style="{StaticResource cbStyle}" Content="Value (Y) axis grid" IsChecked="True"/>
-		<CheckBox x:Name="cb_rule_value1" Style="{StaticResource cbStyle}" Content="Value1 Avg" IsChecked="True"/>
-		<CheckBox x:Name="cb_rule_value2" Style="{StaticResource cbStyle}" Content="Value2 Avg" IsChecked="True"/>
-		<CheckBox x:Name="cb_legend" Style="{StaticResource cbStyle}" Content="Legend" IsChecked="True"/>
-		<Button x:Name="add_head" Style="{StaticResource btnStyle}" Content="+ Head" Click="add_head_Click"/>
-		<Button x:Name="add_tail" Style="{StaticResource btnStyle}" Content="+ Tail" Click="add_item_Click"/>
-		<Button x:Name="remove_head" Style="{StaticResource btnStyle}" Content="- Head" Click="remove_head_Click"/>
-		<Button x:Name="remove_tail" Style="{StaticResource btnStyle}" Content="- Tail" Click="remove_tail_Click"/>
-		<Button x:Name="add_and_remove_head" Style="{StaticResource btnStyle}" Content="- Head, + Tail" Click="add_and_remove_head_Click"/>
-	</StackPanel>
+	<CommandBar x:Name="toolbar"
+		RelativePanel.AlignTopWithPanel="True">
+		<CommandBar.PrimaryCommands>
+			<AppBarToggleButton IsChecked="True" x:Name="cb_legend" Label="Toggle" Content="Legend"/>
+			<AppBarToggleButton IsChecked="True" x:Name="cb_grid" Label="Toggle" Content="Grid"/>
+			<AppBarToggleButton IsChecked="True" x:Name="cb_band" Label="Toggle" Content="Band"/>
+			<AppBarButton x:Name="add_head" Content="+[0]" Label="Add Head" Click="Add_head_Click"/>
+			<AppBarButton x:Name="add_tail" Content="+ [N]" Label="Add End" Click="Add_item_Click"/>
+			<AppBarButton x:Name="remove_head" Content="-[0]" Label="Delete Head" Click="Remove_head_Click"/>
+			<AppBarButton x:Name="remove_tail" Content="-[N]" Label="Delete End" Click="Remove_tail_Click"/>
+			<AppBarButton x:Name="add_and_remove_head" Content="-[0]+[N]" Label="Scroll" Click="Add_and_remove_head_Click"/>
+		</CommandBar.PrimaryCommands>
+	</CommandBar>
 	<yacc:Chart x:Name="chart"> ...snip... </yacc:Chart>
 	<TextBlock x:Name="title" Style="{StaticResource Title}" Text="YACC Demonstration Chart"
 		RelativePanel.AlignTopWith="chart" RelativePanel.AlignHorizontalCenterWithPanel="True"/>
