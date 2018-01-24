@@ -3,7 +3,7 @@ Just a few sections about organizing data for optimal use with **YACC**.
 # Collections
 For light use without heavy update frequency, it's perfectly fine to use `ObservableCollection` and build your data up that way.  The `DataSource` automatically taps the events and makes the chart recalculate on every change to the collection.
 
-If you plan on doing very frequent updates to the chart data, like a "rolling window" of a fixed size, you will most definitely **not** want to use anything beyond generic `List`.  Now you correctly note that this collection type *does not* generate any change events, so how does the chart get the update signal?
+If you plan on doing very frequent updates to the chart data, like a "rolling window" of a fixed size, you will most definitely **not** want to use anything beyond generic `List` or `IEnumerable`.  Now you correctly note that this collection type *does not* generate any change events, so how does the chart get the update signal?
 
 This is solved with a dependency property on `DataSource` called `ExternalRefresh` that you can fire from inside your *view model* or convenient place.  When this DP changes, `DataSource` sees it and triggers an update, just like it was from `ObservableCollection`, but with more control!
 
