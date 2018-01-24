@@ -31,7 +31,7 @@ Let's get started!  Here is the chart from the demo application (in the solution
 * other *decorations*
 
 ```
-<yacc:Chart x:Name="chart" Style="{StaticResource Chart}"
+<yacc:Chart x:Name="chart" Style="{StaticResource Chart}" ChartError="Chart_ChartError"
 	RelativePanel.Below="toolbar" RelativePanel.AlignBottomWithPanel="True"
 	RelativePanel.AlignLeftWithPanel="True" RelativePanel.AlignRightWithPanel="True">
 	<yacc:Chart.DataSources>
@@ -41,9 +41,6 @@ Let's get started!  Here is the chart from the demo application (in the solution
 		<yacc:Background PathStyle="{StaticResource Bkg}"/>
 		<yacc:CategoryAxis x:Name="xaxis" Side="Bottom" PathStyle="{StaticResource Axes}"
 			LabelStyle="{StaticResource CategoryAxisLabel}" />
-		<yacc:HorizontalRule ValueAxisName="yaxis" Value="{Binding Value1Average}"
-			PathStyle="{StaticResource Rule_v1}"
-			Visibility="{Binding ElementName=cb_rule_value1, Path=IsChecked, Converter={StaticResource b2v}}" />
 		<yacc:ColumnSeries x:Name="colv1" DataSourceName="data" ValuePath="Value1" CategoryLabelPath="Label" ClipToDataRegion="True"
 			Title="Value 1 Bar" ValueAxisName="yaxis" CategoryAxisName="xaxis" EnableDebugPaths="True"
 			PathStyle="{StaticResource Column_v1}" BarOffset=".25" BarWidth=".25" />
@@ -56,21 +53,25 @@ Let's get started!  Here is the chart from the demo application (in the solution
 		<yacc:MarkerSeries DataSourceName="data"
 			ValuePath="Value1" Title="Value 1 Marker"
 			ValueAxisName="yaxis" CategoryAxisName="xaxis"
-			MarkerOffset=".625"  MarkerWidth=".25" PathStyle="{StaticResource Marker_v1}">
+			MarkerOffset=".625" MarkerWidth=".25" PathStyle="{StaticResource Marker_v1}">
 			<yacc:MarkerSeries.MarkerTemplate>
 				<DataTemplate>
-					<!-- Center and RadiusY are calculated based on current size -->
-					<EllipseGeometry RadiusX=".1" RadiusY=".1" />
+					<GeometryGroup>
+						<EllipseGeometry RadiusX=".5" RadiusY=".5" Center=".5,.5" />
+						<LineGeometry StartPoint=".5,.4" EndPoint=".5,.6" />
+						<LineGeometry StartPoint=".4,.5" EndPoint=".6,.5" />
+					</GeometryGroup>
 				</DataTemplate>
 			</yacc:MarkerSeries.MarkerTemplate>
 		</yacc:MarkerSeries>
-		<yacc:HorizontalRule ValueAxisName="yaxis" Value="{Binding Value2Average}"
-			PathStyle="{StaticResource Rule_v2}"
-			Visibility="{Binding ElementName=cb_rule_value2, Path=IsChecked, Converter={StaticResource b2v}}" />
+		<yacc:HorizontalBand ValueAxisName="yaxis" Value1="{Binding Value1Average}" Value2="{Binding Value2Average}"
+			PathStyle="{StaticResource Band_v1v2-rule}" BandPathStyle="{StaticResource Band_v1v2-band}"
+			Visibility="{Binding ElementName=cb_band, Path=IsChecked, Converter={StaticResource b2v}}"
+		/>
 		<yacc:ValueAxis x:Name="yaxis" Side="Left" PathStyle="{StaticResource Axes}"
 			LabelStyle="{StaticResource ValueAxisLabel}" LabelFormatString="F1" />
 		<yacc:ValueAxisGrid ValueAxisName="yaxis" PathStyle="{StaticResource Grid}"
-			Visibility="{Binding ElementName=cb_yaxis_grid, Path=IsChecked, Converter={StaticResource b2v}}" />
+			Visibility="{Binding ElementName=cb_grid, Path=IsChecked, Converter={StaticResource b2v}}" />
 	</yacc:Chart.Components>
 </yacc:Chart>
 ```
@@ -197,4 +198,4 @@ Notice we are not using a "scaled" X-axis, but rather a "category" X-axis, which
 ## Screen Shot
 
 And this is what we currently get from the above XAML and code:
-![yacc demo screen shot](http://escape-technology-llc.com/mobile/wp-content/gallery/main/yacc-chart-demo-7.png)
+![yacc demo screen shot](http://escape-technology-llc.com/mobile/wp-content/gallery/main/yacc-chart-demo-8.png)
