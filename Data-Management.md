@@ -32,6 +32,8 @@ A few quick sections about organizing data for the chart.
 ## View Model
 By all means use a **View Model** to hold everything in!  The examples in the Demo Application use this technique throughout.
 
+> The demo application now uses classes from our *core package* `eScapeLLC.UWP.Core` on [nuget.org](https://www.nuget.org/profiles/escape-technology-llc) to make building it easier.
+
 	public class ObservationsVM : CoreViewModel {
 		readonly Random rnd = new Random();
 		public int GroupCounter { get; private set; }
