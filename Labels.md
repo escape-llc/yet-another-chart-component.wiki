@@ -18,7 +18,7 @@ Positioning a label is a two-step process, which occurs in *two different coordi
 Positioning also uses a concept called the *half dimension*, which is simply the width and height divided in half.  The units used are the same as their respective step.
 
 ## Placement Step
-The first step is *placement*, which occurs in *world coordinates*, the same as your data values.  This step locates the center point on the series geometry, for placing the label (in the second step below).
+The first step is *placement*, which occurs in *world coordinates*, the same as your data values.  This step locates a point on the series geometry for placing the label (in the second step below).
 
 For unhinted series, there is no placement step, e.g. `MarkerSeries`; the placement coordinate is at the *data value*, and only the Label step is applied.
 
