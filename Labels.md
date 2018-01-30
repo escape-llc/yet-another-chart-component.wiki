@@ -1,9 +1,9 @@
 As should be no surprise, value labels are *a separate component* you configure into the `yacc:Components` collection, at the desired stacking position.
 
 # Value Source
-Labels have a *source* which is a `DataSeries` or other `ChartComponent` that provides item values, like `HorizontalRule`.
+Labels have a *source* (via the `SeriesName` property) which is a `DataSeries` or other `ChartComponent` that provides item values, like `HorizontalRule`.
 
-A value source *may* be tracking multiple values, like a `StackedColumnSeries` or a `CandlestickSeries`.  Instead of making up specialized names for each value (indeed the `StackedColumnSeries` may have an arbitrary number of values), they are simply numbered, and each one is called a **Channel**.  The default channel is zero; additional channels increment from there.
+A source *may* be tracking multiple values, like a `StackedColumnSeries` or a `CandlestickSeries`.  Instead of making up specialized names for each value (indeed the `StackedColumnSeries` may have an arbitrary number of values), they are simply numbered, and each one is called a **Channel** (think: Data Acquisition).  The default channel is zero; additional channels increment from there.
 
 The label component can attach to any channel supported by a data source, using the `ValueChannel` property.
 
