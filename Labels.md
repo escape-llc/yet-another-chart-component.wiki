@@ -15,10 +15,10 @@ Positioning a label is a two-step process, which occurs in *two different coordi
 
 Positioning also uses a concept called the *half dimension*, which is simply the width and height divided in half.  The units used are the same as their respective step.
 
-## Placement
-The first step is *placement*, which occurs in *world coordinates*, the same as your data values.
+## Placement Step
+The first step is *placement*, which occurs in *world coordinates*, the same as your data values.  This step locates the center point on the series geometry, for placing the label (in the second step below).
 
-For unhinted series, there is no placement step; the placement coordinate is at the *data y-axis value*, and only Label step is applied.
+For unhinted series, there is no placement step, e.g. `MarkerSeries`; the placement coordinate is at the *data value*, and only the Label step is applied.
 
 For hinted series, the placement is the "center point" of a geometry, typically a `Rect`.  The coordinates extend in the unit direction along both axes, and is scaled by the rectangle's half-dimension, such that:
 
@@ -26,12 +26,14 @@ For hinted series, the placement is the "center point" of a geometry, typically 
 * (0,1) is the "starting" point (along y-axis).
 * (0,-1) is the "ending" point (along y-axis).
 
-The reason for "starting" and "ending" is related to the next placement data, the *direction* of the geometry.  For example, a column that represents a negative value points "down", otherwise it points "up".
+The reason for "starting" and "ending" is related to the next placement data, the *direction* of the geometry.  For example, a column that represents a negative value points "down", otherwise it points "up".  This accounting for the direction allows the placement offset to stay the same, and still produce desired results.
 
-## Label
-The second step is *label*, which occurs in XAML *device coordinates*, the same as the label's `TextBlock`.
+## Label Step
+The second step is *label*, which occurs in XAML *device coordinates*, the same as the label's `TextBlock`.  The starting point for this step, is the *world coordinate* that results from the Position step (if used), otherwise is the *data value* coordinate.
 
-The `LabelOffset` is used to move the `TextBlock` to its final position, after accounting for the *placement* step, if used.
+The placement world coordinates are translated into XAML device coordinates, and this becomes the *center point* for the `TextBlock`.  The `LabelOffset` is used to move the `TextBlock` to its final position.
+
+The default values of `PlacementOffset` and `LabelOffset` create a label placement where the `TextBlock` is directly centered over the *placement* coordinates, which typically ends up in the "center" of the series geometry.
 
 Label placement starts from the "center point" of the `TextBlock`, and extends in unit direction along both axes, and is scaled by the *actual size* of the `TextBlock`, such that:
 
