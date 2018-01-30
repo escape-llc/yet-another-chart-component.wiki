@@ -5,7 +5,7 @@ Labels have a *source* (via the `SeriesName` property) which is a `DataSeries` o
 
 A source *may* be tracking multiple values, like a `StackedColumnSeries` or a `CandlestickSeries`.  Instead of making up specialized names for each value (indeed the `StackedColumnSeries` may have an arbitrary number of values), they are simply numbered, and each one is called a **Channel** (think: Data Acquisition).  The default channel is zero; additional channels increment from there.
 
-The label component can attach to any channel supported by a data source, using the `ValueChannel` property.
+The label component can attach to any channel supported by its source, using the `ValueChannel` property.
 
 # Label Positioning
 Positioning a label is a two-step process, which occurs in *two different coordinate systems*!  This may seem confusing, but makes sense when you see the results.
