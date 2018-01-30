@@ -13,6 +13,8 @@ Positioning a label is a two-step process, which occurs in *two different coordi
 * Placement: offset occurs in *world* coordinates, because it "naturally" matches the data you are labeling.
 * Label: offset occurs in *device* coordinates, because it "naturally" matches the XAML coordinates of the label's `TextBlock`.
 
+> _Important_: the y-axis of these two systems go in __opposite directions__!
+
 Positioning also uses a concept called the *half dimension*, which is simply the width and height divided in half.  The units used are the same as their respective step.
 
 ## Placement Step
@@ -26,7 +28,9 @@ For hinted series, the placement is the "center point" of a geometry, typically 
 * (0,1) is the "starting" point (along y-axis).
 * (0,-1) is the "ending" point (along y-axis).
 
-The reason for "starting" and "ending" is related to the next placement data, the *direction* of the geometry.  For example, a column that represents a negative value points "down", otherwise it points "up".  This accounting for the direction allows the placement offset to stay the same, and still produce desired results.
+The reason for "starting" and "ending" is related to the next placement data, the *direction* of the geometry.  For example, a column that represents a negative value points "down", otherwise it points "up".
+
+This accounting for the direction allows the placement offset to be the same, and still produce the desired results: mirrored y-axis placement.  For example, a label "outside" a rectangle, remains so on either side of the y-axis zero line.  A simple non-mirrored offset would place the "upper" labels outside, but the "lower" labels *inside*!
 
 ## Label Step
 The second step is *label*, which occurs in XAML *device coordinates*, the same as the label's `TextBlock`.  The starting point for this step, is the *world coordinate* that results from the Position step (if used), otherwise is the *data value* coordinate.
@@ -38,5 +42,7 @@ The default values of `PlacementOffset` and `LabelOffset` create a label placeme
 Label placement starts from the "center point" of the `TextBlock`, and extends in unit direction along both axes, and is scaled by the *actual size* of the `TextBlock`, such that:
 
 * (0,0) is the center point.
-* (0,1) shifts the label "up" (visually down but up in y-axis coordinates) by its half-height.
-* (0,-1) shifts the label "down" by its half-height.
+* (0,1) shifts the label "up" (visually __down__ but up in y-axis coordinates) by its half-height.
+* (0,-1) shifts the label "down" (visually __up__) by its half-height.
+
+The label step also takes account of the geometry's direction, so the label moves in a matching direction of the position.
