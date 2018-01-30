@@ -1,5 +1,7 @@
+**Decorations** are basically everything that's not presenting a series or an axis.
+
 ## Internal Decorations
-Internal chart "decorations" like custom data area background, are their own components within the `yacc:Chart.Components` collection.  The goal is "ala carte" visual composition, using multiple "small" components, where *you* have control of the stacking order.
+Internal chart "decorations" like custom data area background, value labels, etc., are their own components within the `yacc:Chart.Components` collection.  The goal is "ala carte" visual composition, using multiple "small" components, where *you* have control of the stacking order.
 
 Want a semi-transparent "haze" over your data series?  Simply put the "background" last, so it renders on top!
 
