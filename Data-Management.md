@@ -92,6 +92,14 @@ The `DataSource` machinery is biased toward keeping as much data as possible in 
 
 This also makes it easier to keep the data "lined up" on the category (X) axis and axis labels.
 
+## Values
+The infrastructure currently only deals with `double` values; other (integral) data types are coerced to `double`:
+
+* `long`
+* `int`, etc.
+* `double?` (nullable double)
+* `DateTime` (via the `Ticks` property)
+
 ## Missing Data
 You can create "holes" in the chart by using `double.NaN` as the value, and no geometry will render for that data point.
 
