@@ -29,7 +29,7 @@ Some examples from the demo chart:
 	</Style>
 
 ## Text Blocks
-The next element that can be adjusted is `TextBlock` which is used primarily for axis elements, like *tick labels*.
+The next element that can be adjusted is `TextBlock` which is used for elements, like *axis tick* and *value* labels.
 
 Again examples from the demo chart:
 
