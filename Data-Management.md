@@ -97,8 +97,10 @@ The infrastructure currently only deals with `double` values; other (integral) d
 
 * `long`
 * `int`, etc.
-* `double?` (nullable double)
+* `double?` etc. (nullable double, int, short)
 * `DateTime` (via the `Ticks` property)
+
+For `Nullable` types, the `null` value is used to produce `double.NaN` (see below).
 
 ## Missing Data
 You can create "holes" in the chart by using `double.NaN` as the value, and no geometry will render for that data point.
