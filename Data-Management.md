@@ -7,7 +7,22 @@ If you plan on doing very frequent updates to the chart data, like a "rolling wi
 
 This is solved with a dependency property on `DataSource` called `ExternalRefresh` that you can fire from inside your *view model* or convenient place.  When this DP changes, `DataSource` sees it and triggers an update, just like it was from `ObservableCollection`, but with more control!
 
-For example, you can make any number of modifications to your `List` before making the signal, so this is more efficient on the chart, in particular, it optimizes *path recycling*; if the number of "elements" is the same, no new paths are created or destroyed.
+For example, you can make any number of modifications to your `List` before making the signal, so this is more efficient on the chart, in particular, it optimizes *path recycling*:
+
+* the 'Delete' does nothing, because we're not an `ObservableCollection`
+* the `Add` does nothing, because we're not an `ObservableCollection`
+* the `ExternalRefresh` value changes
+   * causes a _full render_
+   * all paths get recycled, because the element count has not changed since last refresh
+
+Contrast this with the same operations on an `ObservableCollection`, which will:
+
+* the `Delete` immediately generates a delete notification
+   * causes a _full render_
+   * which will "drop" one path, because there's one fewer element than previous refresh
+* the `Add` immediately generates an add notification
+   * which causes another _full render_
+   * which will "pick up" a new path, because there's one more element than previous refresh
 
 In this code, a timer event regularly "scrolls out" the beginning item, and "scrolls in" a new, random item.  Also note that `AddTail` increments `GroupCounter` it's important *that the value changes* between "signals" or the DP machinery will suppress it.
 
