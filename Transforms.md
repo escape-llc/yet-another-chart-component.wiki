@@ -12,7 +12,7 @@ if(SomeMatrix ==  null) {
 ````
 This fails *precisely because* `Matrix` is **not** a reference type (a `class`).
 
-Instead you need some syntax that may be unfamiliar some:
+Instead you need some syntax that may be unfamiliar to those inexperienced with *C# value types*:
 
 ````
 if(SomeMatrix ==  default(Matrix)) {
