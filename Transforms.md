@@ -32,7 +32,7 @@ In the "graphics" realm, the math uses square matrices for transforms, and colum
 
 This whole thing creates *affine transformations* and *homogeneous coordinates* amenable to the linear algebra of geometric transformations.
 
-## Back to The `Matrix`
+## The `Matrix` Reloaded
 The `Matrix` is an "abbreviated" version of the *2D affine transform matrix*.  It only stores the *first two columns* of the 3-by-3 matrix, because the third column is always (0 0 1).  And **even cooler**: this holds true for multiplication *and* inversion; the third column *magically cancels out* to (0 0 1)!
 
 ### Breakdown
