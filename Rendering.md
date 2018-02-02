@@ -40,7 +40,7 @@ The process for rendering falls into these general categories:
 A component's access to the Visual Tree is controlled via a `Layer`.  Rather than add visual elements ad hoc, they are managed through this proxy.
 
 ### Full Render
-This executes all aspects of the layout process.
+This executes the entire rendering pipeline.
 * axes are reset (to `NaN`)
 * layout (`IRequireLayout`)
    * components can "claim" space on the chart's `Rect`
