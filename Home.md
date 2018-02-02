@@ -8,7 +8,11 @@ From *Package Manager Console*:
 ```
 [Package page on nuget.org](https://www.nuget.org/packages/eScapeLLC.UWP.Charts/)
 
-## Note
+# Windows Store
+The demo application in the solution is now available in [Windows Store](https://www.microsoft.com/store/apps/9P9XC6Z7R3BW) so you don't have to build it from source to see what it's like.
+
+
+# Freshness
 This documentation wiki is tied to the **current commit**, and not the **current package version**!  There will be periods where these are out-of-sync.
 
 # Goals
