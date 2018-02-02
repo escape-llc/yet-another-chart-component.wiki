@@ -9,7 +9,7 @@ This is solved with a dependency property on `DataSource` called `ExternalRefres
 
 For example, you can make any number of modifications to your `List` before making the signal, so this is more efficient on the chart, in particular, it optimizes *path recycling*:
 
-* the 'Delete' does nothing, because we're not an `ObservableCollection`
+* the `Delete` does nothing, because we're not an `ObservableCollection`
 * the `Add` does nothing, because we're not an `ObservableCollection`
 * the `ExternalRefresh` value changes
    * causes a _full render_
