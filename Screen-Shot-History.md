@@ -15,5 +15,8 @@ Just for laughs, here is the sequence of demo chart screen shots, as this projec
 ## 08-Jan-2018
 ![yacc demo screen shot](http://escape-technology-llc.com/mobile/wp-content/gallery/main/yacc-chart-demo-7.png)
 ## 24-Jan-2018
-This version of the demo application now has multiple chart examples, and uses elements from the **UWP Community Toolkit**.
+This version of the demo application now has multiple chart examples, and uses elements from the **UWP Community Toolkit** and our own MVVM package.
 ![yacc demo screen shot](http://escape-technology-llc.com/mobile/wp-content/gallery/main/yacc-chart-demo-8.png)
+## 08-Feb-2018
+This is based on nuget package version _1.3.0_.
+![yacc demo screen shot](http://escape-technology-llc.com/mobile/wp-content/gallery/main/yacc-chart-demo-13.png)
