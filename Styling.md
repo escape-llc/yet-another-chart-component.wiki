@@ -1,4 +1,4 @@
-We started out proxying the various individual properties of `Path` etc. but ultimately ended up with `Style` properties for all visual elements.  The makes the surface area of components smaller, and keeps you in control.
+We started out proxying the various individual properties of `Path` etc. but ultimately ended up with `Style` properties for all visual elements.  This makes the surface area of components smaller, and keeps you in control.
 
 ## Paths
 The primary styleable element in a `Chart` is a `Path`.  Every `DataSeries` has the `PathStyle` property for you to control.
