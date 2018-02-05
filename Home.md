@@ -27,12 +27,13 @@ This documentation wiki is tied to the **current commit**, and not the **current
 * Simple to use!
 
 # The Demo Chart
-Let's get started!  Here is a chart from the demo application (in the solution).  This chart has lots going on:
+Let's get started!  Here is a chart from the demo application (in the solution).  If you've been following along, this chart has been getting ever-more "busy".  This chart has lots going on:
 
 * a *data source*
 * four *series* depicting two values (two series for each value)
 * a *horizontal band* "bracketing" two computed values (average)
 * X and Y *axes*
+* value _labels_ for both a series __and__ the horizontal band
 * other *decorations*
 
 ```
@@ -45,9 +46,9 @@ Let's get started!  Here is a chart from the demo application (in the solution).
 	<yacc:Chart.Components>
 		<yacc:Background PathStyle="{StaticResource Bkg}"/>
 		<yacc:CategoryAxis x:Name="xaxis" Side="Bottom" PathStyle="{StaticResource Axes}"
-			LabelStyle="{StaticResource CategoryAxisLabel}" />
+			LabelStyle="{StaticResource CategoryAxisLabel2}" />
 		<yacc:ColumnSeries x:Name="colv1" DataSourceName="data" ValuePath="Value1" CategoryLabelPath="Label" ClipToDataRegion="True"
-			Title="Value 1 Bar" ValueAxisName="yaxis" CategoryAxisName="xaxis" EnableDebugPaths="True"
+			Title="Value 1 Bar" ValueAxisName="yaxis" CategoryAxisName="xaxis"
 			PathStyle="{StaticResource Column_v1}" BarOffset=".25" BarWidth=".25" />
 		<yacc:ColumnSeries x:Name="colv2" DataSourceName="data" ValuePath="Value2"
 			Title="Value 2 Bar" ValueAxisName="yaxis" CategoryAxisName="xaxis" ClipToDataRegion="True"
@@ -56,27 +57,23 @@ Let's get started!  Here is a chart from the demo application (in the solution).
 			ValueAxisName="yaxis" CategoryAxisName="xaxis" CategoryAxisOffset=".375"
 			ClipToDataRegion="False" PathStyle="{StaticResource Line_v2}" />
 		<yacc:MarkerSeries DataSourceName="data"
-			ValuePath="Value1" Title="Value 1 Marker"
-			ValueAxisName="yaxis" CategoryAxisName="xaxis"
-			MarkerOffset=".625" MarkerWidth=".25" PathStyle="{StaticResource Marker_v1}">
-			<yacc:MarkerSeries.MarkerTemplate>
-				<DataTemplate>
-					<GeometryGroup>
-						<EllipseGeometry RadiusX=".5" RadiusY=".5" Center=".5,.5" />
-						<LineGeometry StartPoint=".5,.4" EndPoint=".5,.6" />
-						<LineGeometry StartPoint=".4,.5" EndPoint=".6,.5" />
-					</GeometryGroup>
-				</DataTemplate>
-			</yacc:MarkerSeries.MarkerTemplate>
-		</yacc:MarkerSeries>
-		<yacc:HorizontalBand ValueAxisName="yaxis" Value1="{Binding Value1Average}" Value2="{Binding Value2Average}"
-			PathStyle="{StaticResource Band_v1v2-rule}" BandPathStyle="{StaticResource Band_v1v2-band}"
-			Visibility="{Binding ElementName=cb_band, Path=IsChecked, Converter={StaticResource b2v}}"
-		/>
+			ValuePath="Value1" Title="Value 1 Marker" ValueAxisName="yaxis" CategoryAxisName="xaxis"
+			MarkerOffset=".625" MarkerWidth=".25" PathStyle="{StaticResource Marker_v1}" MarkerTemplate="{StaticResource Marker}"/>
+		<yacc:HorizontalBand x:Name="band" ValueAxisName="yaxis" Value1="{Binding Value1Average}" Value2="{Binding Value2Average}"
+			PathStyle="{StaticResource Band_v1-rule}" Value2PathStyle="{StaticResource Band_v2-rule}" BandPathStyle="{StaticResource Band_v1v2-band}"
+			Visibility="{Binding ElementName=cb_band, Path=IsChecked, Converter={StaticResource b2v}}" />
 		<yacc:ValueAxis x:Name="yaxis" Side="Left" PathStyle="{StaticResource Axes}"
 			LabelStyle="{StaticResource ValueAxisLabel}" LabelFormatString="F1" />
 		<yacc:ValueAxisGrid ValueAxisName="yaxis" PathStyle="{StaticResource Grid}"
 			Visibility="{Binding ElementName=cb_grid, Path=IsChecked, Converter={StaticResource b2v}}" />
+		<yacc:ValueLabels SourceName="colv2" LabelFormatString="F2"
+			CategoryAxisOffset=".625" PlacementOffset="0,1" LabelOffset="0,-1" LabelStyle="{StaticResource BigLabels}" />
+		<yacc:ValueLabels SourceName="band" LabelFormatString="F2"
+			Visibility="{Binding ElementName=cb_band, Path=IsChecked, Converter={StaticResource b2v}}"
+			CategoryAxisOffset="0" PlacementOffset="0,1" LabelOffset="1,0" LabelStyle="{StaticResource BigLabels2}" />
+		<yacc:ValueLabels SourceName="band" ValueChannel="1" LabelFormatString="F2"
+			Visibility="{Binding ElementName=cb_band, Path=IsChecked, Converter={StaticResource b2v}}"
+			CategoryAxisOffset="1" PlacementOffset="0,0" LabelOffset="-1,0" LabelStyle="{StaticResource BigLabels2}" />
 	</yacc:Chart.Components>
 </yacc:Chart>
 ```
@@ -84,7 +81,7 @@ Let's get started!  Here is a chart from the demo application (in the solution).
 XAML is current as of latest commit.  All the "outer" XAML is omitted for clarity. As you can tell by the attached properties, this `Chart` is contained in a `RelativePanel`.  See [Decorations](Decorations) for more info.
 
 ## Overview
-That seems quite verbose just to "make a chart", but the amount of flexibility provided makes up for it!
+That seems quite verbose just to "make a chart", but it's a *pretty big chart*; the amount of flexibility provided makes up for it!
 
 In YACC, everything is a "component", and you simply "stack" the components from back-to-front to build up the presentation.
 
@@ -204,4 +201,4 @@ Notice we are not using a "scaled" X-axis, but rather a "category" X-axis, which
 ## Screen Shot
 
 And this is what we currently get from the above XAML and code:
-![yacc demo screen shot](http://escape-technology-llc.com/mobile/wp-content/gallery/main/yacc-chart-demo-8.png)
+![yacc demo screen shot](http://escape-technology-llc.com/mobile/wp-content/gallery/main/yacc-chart-demo-13.png)
