@@ -37,7 +37,7 @@ The process for rendering falls into these general categories:
 * a *component* render
 
 ### Layers
-A component's access to the Visual Tree is controlled via a `Layer`.  Rather than add visual elements ad hoc, they are managed through this proxy.
+A component's access to the Visual Tree is controlled via a `Layer`.  Rather than add visual elements ad hoc, they are managed through this proxy.  The `Layer` provides identification and management of the component's visual elements, and hides how the `Chart` chooses to manage them in __its own__ visual tree.
 
 ### Full Render
 This executes the entire rendering pipeline.
