@@ -15,6 +15,9 @@ The demo application in the solution is now available in [Windows Store](https:/
 # Freshness
 This documentation wiki is tied to the **current commit**, and not the **current package version**!  There will be periods where these are out-of-sync.
 
+# API Documentation
+The details of all the classes etc. used in YACC can be found at our [documentation page](http://escape-technology-llc.com/documentation/escapellc-uwp-core/) in the API section.
+
 # Goals
 * XAML-oriented chart components.
 * View Model friendly.
