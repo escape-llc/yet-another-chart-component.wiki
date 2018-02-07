@@ -41,9 +41,9 @@ In order to participate in the render pipeline's *axis extent transfer* phase, a
 > A component *must* do axis extent bookkeeping while creating `Geometry`.
 
 ## Series Components
-All series *must*
 
-* subclass the `DataSeries` (or its subclasses) to be considered a series,
+* All series *must*
+   * subclass the `DataSeries` (or its subclasses) to be considered a series,
 * *should* implement
    * `IDataSourceRenderer` to observe the `DataSource` values and create `Geometry`,
    * `IRequireAfterAxesComplete` to make calculations based on axis extents,
@@ -52,22 +52,23 @@ All series *must*
    * `IRequireLayout` because the *data region* is used instead.
 
 ## Axis Components
-All axes *must*
 
-* subclass `AxisCommon`,
-* implement `IChartAxis` to be considered an axis.
+* All axes *must*
+   * subclass `AxisCommon`,
+   * implement `IChartAxis` to be considered an axis.
 * *should* implement
    * `IRequireLayout` to claim space,
    * `IRequireLayoutComplete` to position and size `Layer`,
    * `IRequireRender` to generate `Geometry`,
    * `IRequireTransforms` to adjust transforms.
 * *must not* implement
-   * `IRequireAfterAxesComplete` because when `IRequireRender` is reached (for an axis), the extents are already finalized,
+   * `IRequireAfterAxesComplete` because `IRequireRender` for an axis runs _after_ axis extents are finalized.
 
 ## Decoration Components
-Any other visual presentation than `DataSeries` or `IChartAxis` is considered a generic *decoration*, and *must*:
+Any other visual presentation than `DataSeries` et al or `IChartAxis` is considered a generic *decoration*.
 
-* subclass `ChartComponent`,
+* All decorations *must*
+   * subclass `ChartComponent`.
 * *should* implement
    * `IRequireLayout` to claim space,
    * `IRequireLayoutComplete` to position and size `Layer`,
