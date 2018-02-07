@@ -30,7 +30,7 @@ The details of all the classes etc. used in YACC can be found at our [documentat
 * Simple to use!
 
 # The Demo Chart
-Let's get started!  Here is a chart from the demo application (in the solution).  If you've been following along, this chart has been getting ever-more "busy".  This chart has lots going on:
+Let's get started!  Here is a chart from the demo application (in the solution).  If you've been [following along](Screen-Shot-History), this chart has been getting ever-more "busy".  This chart has lots going on:
 
 * a *data source*
 * four *series* depicting two values (two series for each value)
