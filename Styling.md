@@ -64,8 +64,8 @@ As you may imagine, in YACC this is accomplished with the `Style` you supply to 
 		<Setter Property="RenderTransform">
 			<Setter.Value>
 				<TransformGroup>
-					<RotateTransform Angle="-90" CenterX="0" CenterY="0"/>
-					<TranslateTransform X="0" Y="32"/>
+					<RotateTransform Angle="-90"/>
+					<TranslateTransform Y="32"/>
 				</TransformGroup>
 			</Setter.Value>
 		</Setter>
