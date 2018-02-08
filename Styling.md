@@ -78,6 +78,7 @@ As you may imagine, in YACC this is accomplished with the `Style` you supply to 
 * You must also set the `RenderTransformOrigin` to (.5,.5) so it rotates around the "center" of the `TextBlock`.
 * A `TransformGroup` is necessary, because after the label rotates, part of it will be "sticking out" into the chart data area.
    * The `TranslateTransform` compensates for this artifact, and it _must_ be _after_ the `RotateTransform`.
+   * It is _after_ so it can operate on the _rotated_ text.
    * Adjust the `Y` offset until you achieve desirable layout.
 
 To ensure the axis is overall tall enough to contain the labels, use the axis `MinHeight` property.
