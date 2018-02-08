@@ -73,6 +73,8 @@ As you may imagine, in YACC this is accomplished with the `Style` you supply to 
 
 * To "trigger" the correct positioning, you _must_ have a `Setter` for the `Width` property to `Auto`.
    * This must be in the "immediate" `Style`, not one it is `BasedOn`.
+   * This changes the positioning to centered in the "cell", for ease of rotating the label.
+   * This also disables any forced `Width` that would otherwise be done.
 * You must also set the `RenderTransformOrigin` to (.5,.5) so it rotates around the "center" of the `TextBlock`.
 * A `TransformGroup` is necessary, because after the label rotates, part of it will be "sticking out" into the chart data area.
    * The `TranslateTransform` compensates for this artifact, and it _must_ be _after_ the `RotateTransform`.
