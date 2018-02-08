@@ -72,16 +72,16 @@ As you may imagine, in YACC this is accomplished with the `Style` you supply to 
 	</Style>
 
 * To "trigger" the correct positioning, you _must_ have a `Setter` for the `Width` property to `Auto`.
-   * This must be in the "immediate" `Style`, not one it is `BasedOn`.
+   * This _must_ be in the "immediate" `Style`, not one it is `BasedOn`.
    * This changes the positioning to centered in the "cell", for ease of rotating the label.
    * This also disables any forced `Width` that would otherwise be done.
-* You must also set the `RenderTransformOrigin` to (.5,.5) so it rotates around the "center" of the `TextBlock`.
-* A `TransformGroup` is necessary, because after the label rotates, part of it will be "sticking out" into the chart data area.
+* You _should_ set the `RenderTransformOrigin` to (.5,.5) so it rotates around the "center" of the `TextBlock`.
+* You _should_ use a `TransformGroup`; after the label rotates, part of it will be "sticking up" into the chart data area.
    * The `TranslateTransform` compensates for this artifact, and it _must_ be _after_ the `RotateTransform`.
-   * It is _after_ so it can operate on the _rotated_ text.
-   * Adjust the `Y` offset until you achieve desirable layout.
+   * It is _after_ so it can operate on the _rotated_ text (reverse them and see what happens).
+   * Adjust the `Y` offset until you achieve the desired layout.
 
-To ensure the axis is overall tall enough to contain the labels, use the axis `MinHeight` property.
+To ensure the axis is tall enough to contain the labels, use the axis `MinHeight` property.
 
 # Default Styles
 There is a `Theme` component for "default" styles; failing to supply a `Style` will cause components to "fall back" to styles defined in the `Theme`.  There is a *default theme* hard-coded into the `generic.xaml` of the package, and you can define your own `Theme` in XAML and apply it to the `Chart.Theme` property via `StaticResource` etc.
