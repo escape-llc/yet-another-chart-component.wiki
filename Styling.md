@@ -78,5 +78,7 @@ As you may imagine, in YACC this is accomplished with the `Style` you supply to 
    * The `TranslateTransform` compensates for this artifact, and it _must_ be _after_ the `RotateTransform`.
    * Adjust the `Y` offset until you achieve desirable layout.
 
+To ensure the axis is overall tall enough to contain the labels, use the axis `MinHeight` property.
+
 # Default Styles
 There is a `Theme` component for "default" styles; failing to supply a `Style` will cause components to "fall back" to styles defined in the `Theme`.  There is a *default theme* hard-coded into the `generic.xaml` of the package, and you can define your own `Theme` in XAML and apply it to the `Chart.Theme` property via `StaticResource` etc.
