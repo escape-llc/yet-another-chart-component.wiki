@@ -1,5 +1,7 @@
 This page is a general introduction to graphics programming, as it applies to UWP XAML.
 
+For an excellent overview, [Wikipedia](https://en.wikipedia.org/wiki/Transformation_matrix) never fails.
+
 ## The `Matrix`
 Let's start with this thing, which is a `struct` not a `class`.  This has subtle semantics in C#.  Simply treat them as immutable things (technically they *are* mutable) that are "copied" and equate by member-wise comparison, not reference.
 
@@ -45,10 +47,16 @@ The *translation* component is actually the reason for the extra column!
 
 The *scale* components are `M11` and `M22`.  When there's no *rotation* `M12` and `M21` are both `0`.
 
-When there *is rotation*:
+When there *is rotation* counter-clockwise:
 * `M11` = `cos(theta)` * `scaleX`
-* `M12` = `sin(theta)`
-* `M21` = `-sin(theta)`
+* `M12` = `sin(theta)` * `scaleY`
+* `M21` = `-sin(theta)` * `scaleX`
+* `M22` = `cos(theta)` * `scaleY`
+
+When there *is rotation* clockwise:
+* `M11` = `cos(theta)` * `scaleX`
+* `M12` = `-sin(theta)` * `scaleY`
+* `M21` = `sin(theta)` * `scaleX`
 * `M22` = `cos(theta)` * `scaleY`
 
 ## XAML Transforms
