@@ -45,6 +45,12 @@ The *translation* component is actually the reason for the extra column!
 
 The *scale* components are `M11` and `M22`.  When there's no *rotation* `M12` and `M21` are both `0`.
 
+When there *is rotation*:
+* `M11` = `cos(theta)` * `scaleX`
+* `M12` = `sin(theta)`
+* `M21` = `-sin(theta)`
+* `M22` = `cos(theta)` * `scaleY`
+
 ## XAML Transforms
 The XAML subsystem has tons of support for transforms, e.g. `TranslateTransform` etc.  These are great when you are on the UI thread, because *they require the UI thread* or you get `Exception`.
 
