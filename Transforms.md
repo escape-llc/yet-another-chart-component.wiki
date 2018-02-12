@@ -30,7 +30,7 @@ In the "graphics" realm, the math uses square matrices for transforms, and colum
 
 * In 2 dimensions the extension is (0 0 1) and the coordinate (x y 1).
 * In 3 dimensions the extension is (0 0 0 1) and the coordinate (x y z 1).
-* Sometimes the coordinate component is called `w` and can be other values (but **not** in XAML).
+* The "homogeneous" coordinate component is called `w` and can be other values (e.g. *perspective transform*).
 
 This whole thing creates *affine transformations* and *homogeneous coordinates* amenable to the linear algebra of geometric transformations.
 
