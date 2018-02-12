@@ -127,6 +127,10 @@ So how do we go "backwards" through these transformations?  Is it even possible?
 
 We can indeed run "reverse" transforms by using *matrix inversion*, and running those coordinates through that matrix.
 
+An *inverse matrix* is what is multiplied by the "source" matrix, to get an *identity matrix*.  It in effect "cancels out" the source matrix.
+
+> Only _non-singular_ matrices (non-zero determinant) can be inverted!
+
 ### Example: DC to WC
 Take our "combined" MVP matrix, and *invert it*.  The XAML `Transform` classes have the `Inverse` property to conveniently provide this, or you can use `MatrixSupport.Invert(Matrix)` in our package.
 
