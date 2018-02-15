@@ -67,7 +67,7 @@ There are several ways to style labels:
 * for dynamic styling, create an `IValueConverter` and assign to the `StyleSelector`.
 
 ## Static Styling
-When using the `LabelStyle` property, keep in mind that this *is a `DependencyProperty` and all the generated elements (internally) *bind* to this property, so changes should propagate in the usual way.
+When using the `LabelStyle` property, keep in mind that this *is a `DependencyProperty`*, and all the generated elements (internally) *bind* to this property, so changes should propagate in the usual way.
 
 ## Dynamic Styling
 The most possibilities are realized using dynamic styling via the `StyleSelector` property.
