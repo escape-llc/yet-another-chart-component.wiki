@@ -80,9 +80,7 @@ The `value` parameter is always an instance of `ILabelSelectorContext`, which is
 When using the `LabelStyle` property, keep in mind that this *is a `DependencyProperty`*, and all the generated elements (internally) *bind* to this property, so changes should propagate in the usual way.
 
 ## Dynamic Styling
-The most possibilities are realized using dynamic styling via the `StyleSelector` property.
-
-When specified, `ValueLabels` calls this via `IConvertValue.Convert` to obtain a `Style` that is applied to the element, or `null` to resume the binding to `LabelStyle`.
+The most possibilities are realized using dynamic styling via the `LabelFormatter` property.
 
 Here is an example from the *Demo Application*:
 
