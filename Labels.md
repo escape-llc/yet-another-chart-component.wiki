@@ -98,3 +98,6 @@ Here is an example from the *Demo Application*:
 	}
 
 Pay special attention to the "checks" which extract the values required to do the actual styling task.  Using the special `is` syntax ensures no `null` values leak into the innermost section.
+
+### Accessing Data Source Objects
+You *should* note that the style selector is accessing the `Observation` instance that was originally seen by the `ColumnSeries` during processing.  This is done by using the `ValueLabelPath` property, and **setting it to "." (period)**.  This is handled as a "signal" to perform a `RelativeSource` binding, which ends up returning *the binding object itself*, as opposed to *a property of* said object.
