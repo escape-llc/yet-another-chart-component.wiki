@@ -58,3 +58,43 @@ Label placement starts from the "center point" of the `TextBlock`, and extends i
 * (0,-1) shifts the label "down" (visually __up__) by its half-height.
 
 The label step also takes account of the geometry's direction, so the label moves in a matching direction of the position.
+
+# Label Styling
+There are several ways to style labels:
+
+* with no configuration, rely on the `Theme` styles,
+* for static styling, create your own `Style` and assign to the `LabelStyle`,
+* for dynamic styling, create an `IValueConverter` and assign to the `StyleSelector`.
+
+## Static Styling
+When using the `LabelStyle` property, keep in mind that this *is a `DependencyProperty` and all the generated elements (internally) *bind* to this property, so changes should propagate in the usual way.
+
+## Dynamic Styling
+The most possibilities are realized using dynamic styling via the `StyleSelector` property.
+
+When specified, `ValueLabels` calls this via `IConvertValue.Convert` to obtain a `Style` that is applied to the element, or `null` to resume the binding to `LabelStyle`.
+
+Here is an example from the *Demo Application*:
+
+	public class CompareObservationValuesConverter : IValueConverter {
+		public Style WhenGreater { get; set; }
+		public Style WhenLess { get; set; }
+		public Style WhenEqual { get; set; }
+		public object Convert(object value, Type targetType, object parameter, string language) {
+			if(targetType == typeof(Style) && value is ILabelStyleSelectorContext ilssc) {
+				if(ilssc.ItemValue is ISeriesItemValueCustom isivc && isivc.CustomValue is Observation obv) {
+					// finally checked things enough to do something!
+					if (obv.Value1 < obv.Value2) return WhenLess;
+					else if (obv.Value1 > obv.Value2) return WhenGreater;
+					return WhenEqual;
+				}
+			}
+			return null;
+		}
+
+		public object ConvertBack(object value, Type targetType, object parameter, string language) {
+			throw new NotImplementedException();
+		}
+	}
+
+Pay special attention to the "checks" which extract the values required to do the actual styling task.  Using the special `is` syntax ensures no `null` values leak into the innermost section.
