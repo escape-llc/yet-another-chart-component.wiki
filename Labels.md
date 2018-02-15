@@ -59,12 +59,22 @@ Label placement starts from the "center point" of the `TextBlock`, and extends i
 
 The label step also takes account of the geometry's direction, so the label moves in a matching direction of the position.
 
-# Label Styling
+# Label Style and Format
 There are several ways to style labels:
 
 * with no configuration, rely on the `Theme` styles,
 * for static styling, create your own `Style` and assign to the `LabelStyle`,
-* for dynamic styling, create an `IValueConverter` and assign to the `StyleSelector`.
+* for dynamic styling, create an `IValueConverter` and assign to the `LabelFormatter`.
+
+In addition, it's possible to dynamically create an alternate label.
+
+## Formatter
+When specified, `ValueLabels` calls the formatter, via `IConvertValue.Convert` with different values of the `targetType` parameter, to indicate what aspect of the label is being queried:
+
+* if `targetType` is `Style`, return a custom style to replace the "default" or `null` to opt out.
+* if `targetType` is `String`, return an alternate label text to replace the "default" or `null` to opt out.
+
+The `value` parameter is always an instance of `ILabelSelectorContext`, which is used to make decisions about what to return.  The `parameter` parameter is always `null`, and the `language` is taken from `CultureInfo.CurrentUICulture`.
 
 ## Static Styling
 When using the `LabelStyle` property, keep in mind that this *is a `DependencyProperty`*, and all the generated elements (internally) *bind* to this property, so changes should propagate in the usual way.
@@ -101,3 +111,8 @@ Pay special attention to the "checks" which extract the values required to do th
 
 ### Accessing Data Source Objects
 You *should* note that the style selector is accessing the `Observation` instance that was originally seen by the `ColumnSeries` during processing.  This is done by using the `ValueLabelPath` property, and **setting it to "." (period)**.  This is handled as a "signal" to perform a `RelativeSource` binding, which ends up returning *the binding object itself*, as opposed to *a property of* said object.
+
+## Dynamic Formatting
+When applying the `ValueLabelPath` to return the data source objects, this opens up the possibility to format an alternate value for the label text.
+
+When specified, `ValueLabels` calls `IConvertValue.Convert` to obtain a `String` that is applied to the text, or `null` to leave the default label in place.
