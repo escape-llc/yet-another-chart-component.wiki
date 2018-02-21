@@ -59,16 +59,32 @@ Label placement starts from the "center point" of the `TextBlock`, and extends i
 
 The label step also takes account of the geometry's direction, so the label moves in a matching direction of the position.
 
-# Label Style and Format
-There are several ways to style labels:
+# Label Generation
+Label generation follows a fixed pipeline, with a couple customization points:
+* selection
+* style and format
 
+Rather than re-create the wheel here, YACC uses the ubiquitous `IValueConverter` interface to perform the heavy lifting.
+
+In particular, the `IValueConverer.Convert` method is used, and the `targetType` parameter is used to "encode" which aspect of the pipeline is being queried.
+* `bool` determines whether to continue with the label generation for this value,
+* `String` determines whether custom formatting is desired,
+* `Style` determines whether custom styling is desired.
+
+## Selection
+Before a label is created, there is a chance to first decide whether this should occur.  If the `LabelSelector` property is assigned, then it is consulted with `bool` as the `targetType` parameter.
+* `true` (or not `null`) indicates the label *should* be created,
+* `false` (or `null`) indicates the label *should not* be created.
+
+## Style and Format
+There are several ways to style labels:
 * with no configuration, rely on the `Theme` styles,
 * for static styling, create your own `Style` and assign to the `LabelStyle`,
 * for dynamic styling, create an `IValueConverter` and assign to the `LabelFormatter`.
 
 In addition, it's possible to dynamically create an alternate label.
 
-## Formatter
+### Formatter
 When specified, `ValueLabels` calls the formatter, via `IConvertValue.Convert` with different values of the `targetType` parameter, to indicate what aspect of the label is being queried:
 
 * if `targetType` is `Style`, return a custom style to replace the "default" or `null` to opt out.
@@ -76,10 +92,10 @@ When specified, `ValueLabels` calls the formatter, via `IConvertValue.Convert` w
 
 The `value` parameter is always an instance of `ILabelSelectorContext`, which is used to make decisions about what to return.  The `parameter` parameter is always `null`, and the `language` is taken from `CultureInfo.CurrentUICulture`.
 
-## Static Styling
+### Static Styling
 When using the `LabelStyle` property, keep in mind that this *is a `DependencyProperty`*, and all the generated elements (internally) *bind* to this property, so changes should propagate in the usual way.
 
-## Dynamic Styling
+### Dynamic Styling
 The most possibilities are realized using dynamic styling via the `LabelFormatter` property.
 
 Here is an example from the *Demo Application*:
@@ -121,10 +137,10 @@ Here is an example from the *Demo Application*:
 
 Pay special attention to the "checks" which extract the values required to do the actual styling task.  Using the special `is` syntax ensures no `null` values leak into the innermost section.
 
-### Accessing Data Source Objects
+#### Accessing Data Source Objects
 You *should* note that the style selector is accessing the `Observation` instance that was originally seen by the `ColumnSeries` during processing.  This is done by using the `ValueLabelPath` property, and **setting it to "." (period)**.  This is handled as a "signal" to perform a `RelativeSource` binding, which ends up returning *the binding object itself*, as opposed to *a property of* said object.
 
-## Dynamic Formatting
+### Dynamic Formatting
 When applying the `ValueLabelPath` to return the data source objects, this opens up the possibility to format an alternate value for the label text.
 
 When specified, `ValueLabels` calls `IConvertValue.Convert` to obtain a `String` that is applied to the text, or `null` to leave the default label in place.
