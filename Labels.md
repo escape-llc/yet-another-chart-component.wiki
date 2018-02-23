@@ -71,10 +71,32 @@ In particular, the `IValueConverter.Convert` method is used, and the `targetType
 * `String` determines whether custom formatting is desired,
 * `Style` determines whether custom styling is desired.
 
+It is possible to "slice and dice" these up among as many or as few `IValueConverter` implementations as desired.
+
 ## Selection
 Before a label is created, there is a chance to first decide whether this should occur.  If the `LabelSelector` property is assigned, then it is consulted with `bool` as the `targetType` parameter.
 * `true` (or not `null`) indicates the label *should* be created,
 * `false` (or `null`) indicates the label *should not* be created.
+
+Here's an example from the demo application; it simply "select" the values that correspond to the series *extents* (min/max):
+
+	public class MinMaxObservationValueConverter : IValueConverter {
+		public object Convert(object value, Type targetType, object parameter, string language) {
+			if (value is ILabelSelectorContext ilssc) {
+				if (targetType == typeof(bool)) {
+					if (ilssc.Source is IProvideValueExtents ipve && ilssc.ItemValue is ISeriesItemValueDouble isivd) {
+						// finally checked things enough to do something!
+						return isivd.Value >= ipve.Maximum || isivd.Value <= ipve.Minimum;
+					}
+				}
+			}
+			return true;
+		}
+		public object ConvertBack(object value, Type targetType, object parameter, string language) {
+			throw new NotImplementedException();
+		}
+	}
+
 
 ## Style and Format
 There are several ways to style labels:
@@ -136,6 +158,20 @@ Here is an example from the *Demo Application*:
 	}
 
 Pay special attention to the "checks" which extract the values required to do the actual styling task.  Using the special `is` syntax ensures no `null` values leak into the innermost section.
+
+The rest is straightforward.  Simply include your shiny new converter in the `Resources`:
+
+	<vm:CompareObservationValuesConverter x:Key="ColorLabel"
+		WhenEqual="{StaticResource BigLabels2}"
+		WhenGreater="{StaticResource v1_GreaterThan_v2}"
+		WhenLess="{StaticResource v1_LessThan_v2}"/>
+
+and reference from the `ValueLabels` you wish to control:
+
+	<yacc:ValueLabels SourceName="colv1" LabelFormatString="F2" CategoryAxisOffset=".375"
+		PlacementOffset="0,1" LabelOffset="0,1" LabelStyle="{StaticResource BigLabels}"
+		LabelFormatter="{StaticResource ColorLabel}" LabelSelector="{StaticResource MinMaxLabel}" />
+
 
 #### Accessing Data Source Objects
 You *should* note that the style selector is accessing the `Observation` instance that was originally seen by the `ColumnSeries` during processing.  This is done by using the `ValueLabelPath` property, and **setting it to "." (period)**.  This is handled as a "signal" to perform a `RelativeSource` binding, which ends up returning *the binding object itself*, as opposed to *a property of* said object.
