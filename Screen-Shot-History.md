@@ -20,3 +20,6 @@ This version of the demo application now has multiple chart examples, and uses e
 ## 08-Feb-2018
 This is based on nuget package version _1.3.0_.
 ![yacc demo screen shot](http://escape-technology-llc.com/mobile/wp-content/gallery/main/yacc-chart-demo-13.png)
+## 23-Feb-2018
+This is based on nuget package version _1.4.0_.
+![yacc demo screen shot](http://escape-technology-llc.com/mobile/wp-content/gallery/main/yacc-chart-demo-18.png)
