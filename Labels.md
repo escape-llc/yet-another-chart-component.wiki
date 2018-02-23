@@ -66,10 +66,12 @@ Label generation follows a fixed pipeline, with a couple customization points:
 
 Rather than re-create the wheel here, YACC uses the ubiquitous `IValueConverter` interface to perform the heavy lifting.
 
-In particular, the `IValueConverter.Convert` method is used, and the `targetType` parameter is used to "encode" which aspect of the pipeline is being queried.
+The `IValueConverter.Convert` method is used, and the `targetType` parameter is used to "encode" which aspect of the pipeline is being queried.
 * `bool` determines whether to continue with the label generation for this value,
 * `String` determines whether custom formatting is desired,
 * `Style` determines whether custom styling is desired.
+
+The `value` parameter is used to pass a *context* interface (`ILabelSelectorContext`), by which the converter gains access to the item being processed.  See the source code examples below.
 
 It is possible to "slice and dice" these up among as many or as few `IValueConverter` implementations as desired.
 
