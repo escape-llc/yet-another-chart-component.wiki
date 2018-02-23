@@ -37,6 +37,8 @@ Let's get started!  Here is a chart from the demo application (in the solution).
 * a *horizontal band* "bracketing" two computed values (average)
 * X and Y *axes*
 * value _labels_ for both a series __and__ the horizontal band
+* conditionally-generated value lables on column series (min and max)
+* dynamically-reformatted-and-styled label value text on column series (value difference)
 * other *decorations*
 
 ```
@@ -204,4 +206,4 @@ Notice we are not using a "scaled" X-axis, but rather a "category" X-axis, which
 ## Screen Shot
 
 And this is what we currently get from the above XAML and code:
-![yacc demo screen shot](http://escape-technology-llc.com/mobile/wp-content/gallery/main/yacc-chart-demo-13.png)
+![yacc demo screen shot](http://escape-technology-llc.com/mobile/wp-content/gallery/main/yacc-chart-demo-18.png)
