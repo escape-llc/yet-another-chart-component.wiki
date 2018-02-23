@@ -60,9 +60,10 @@ Label placement starts from the "center point" of the `TextBlock`, and extends i
 The label step also takes account of the geometry's direction, so the label moves in a matching direction of the position.
 
 # Label Generation
-Label generation follows a fixed pipeline, with a couple customization points:
+Label generation follows a fixed pipeline, with these customization points:
 * selection
-* style and format
+* format
+* style
 
 Rather than re-create the wheel here, YACC uses the ubiquitous `IValueConverter` interface to perform the heavy lifting.
 
