@@ -30,15 +30,18 @@ The details of all the classes etc. used in YACC can be found at our [documentat
 * Simple to use!
 
 # The Demo Chart
-Let's get started!  Here is a chart from the demo application (in the solution).  If you've been [following along](Screen-Shot-History), this chart has been getting ever-more "busy".  This chart has lots going on:
+Let's get started!  Here is a chart from the demo application (in the solution).  If you've been [following along](Screen-Shot-History), this chart has been getting ever-more "busy".  This chart has **tons** going on:
 
 * a *data source*
 * four *series* depicting two values (two series for each value)
 * a *horizontal band* "bracketing" two computed values (average)
 * X and Y *axes*
 * value _labels_ for both a series __and__ the horizontal band
-* conditionally-generated value lables on column series (min and max)
-* dynamically-reformatted-and-styled label value text on column series (value difference)
+* _dynamic value labels_ on left-hand column series:
+   * conditionally-generated labels for min and max values only
+   * dynamically-reformatted text indicating the difference (and sign) between the two column values
+   * conditionally-styled label based on the _sign_ of the difference
+* using `DataTemplates` for custom value labels (band values)
 * other *decorations*
 
 ```
@@ -52,7 +55,8 @@ Let's get started!  Here is a chart from the demo application (in the solution).
 		<yacc:Background PathStyle="{StaticResource Bkg}"/>
 		<yacc:CategoryAxis x:Name="xaxis" Side="Bottom" PathStyle="{StaticResource Axes}"
 			LabelStyle="{StaticResource CategoryAxisLabel2}" />
-		<yacc:ColumnSeries x:Name="colv1" DataSourceName="data" ValuePath="Value1" CategoryLabelPath="Label" ClipToDataRegion="True"
+		<yacc:ColumnSeries x:Name="colv1" DataSourceName="data" ValuePath="Value1" ValueLabelPath="."
+			CategoryLabelPath="Label" ClipToDataRegion="True"
 			Title="Value 1 Bar" ValueAxisName="yaxis" CategoryAxisName="xaxis"
 			PathStyle="{StaticResource Column_v1}" BarOffset=".25" BarWidth=".25" />
 		<yacc:ColumnSeries x:Name="colv2" DataSourceName="data" ValuePath="Value2"
@@ -61,24 +65,33 @@ Let's get started!  Here is a chart from the demo application (in the solution).
 		<yacc:LineSeries x:Name="linev2" DataSourceName="data" ValuePath="Value2" Title="Value 2 Line"
 			ValueAxisName="yaxis" CategoryAxisName="xaxis" CategoryAxisOffset=".375"
 			ClipToDataRegion="False" PathStyle="{StaticResource Line_v2}" />
-		<yacc:MarkerSeries DataSourceName="data"
-			ValuePath="Value1" Title="Value 1 Marker" ValueAxisName="yaxis" CategoryAxisName="xaxis"
-			MarkerOffset=".625" MarkerWidth=".25" PathStyle="{StaticResource Marker_v1}" MarkerTemplate="{StaticResource Marker}"/>
+		<yacc:MarkerSeries DataSourceName="data" ValuePath="Value1" Title="Value 1 Marker"
+			ValueAxisName="yaxis" CategoryAxisName="xaxis" MarkerOffset=".625" MarkerWidth=".25"
+			PathStyle="{StaticResource Marker_v1}" MarkerTemplate="{StaticResource Marker}"/>
 		<yacc:HorizontalBand x:Name="band" ValueAxisName="yaxis" Value1="{Binding Value1Average}" Value2="{Binding Value2Average}"
-			PathStyle="{StaticResource Band_v1-rule}" Value2PathStyle="{StaticResource Band_v2-rule}" BandPathStyle="{StaticResource Band_v1v2-band}"
-			Visibility="{Binding ElementName=cb_band, Path=IsChecked, Converter={StaticResource b2v}}" />
+			DoMinMax="False" PathStyle="{StaticResource Band_v1-rule}" Value2PathStyle="{StaticResource Band_v2-rule}"
+			BandPathStyle="{StaticResource Band_v1v2-band}"
+			Visibility="{Binding ShowBand, Converter={StaticResource b2v}}" />
 		<yacc:ValueAxis x:Name="yaxis" Side="Left" PathStyle="{StaticResource Axes}"
 			LabelStyle="{StaticResource ValueAxisLabel}" LabelFormatString="F1" />
+		<!-- CANNOT ElementName bind here we're tying into a different XAML namescope -->
 		<yacc:ValueAxisGrid ValueAxisName="yaxis" PathStyle="{StaticResource Grid}"
-			Visibility="{Binding ElementName=cb_grid, Path=IsChecked, Converter={StaticResource b2v}}" />
-		<yacc:ValueLabels SourceName="colv2" LabelFormatString="F2"
-			CategoryAxisOffset=".625" PlacementOffset="0,1" LabelOffset="0,-1" LabelStyle="{StaticResource BigLabels}" />
-		<yacc:ValueLabels SourceName="band" LabelFormatString="F2"
-			Visibility="{Binding ElementName=cb_band, Path=IsChecked, Converter={StaticResource b2v}}"
-			CategoryAxisOffset="0" PlacementOffset="0,1" LabelOffset="1,0" LabelStyle="{StaticResource BigLabels2}" />
-		<yacc:ValueLabels SourceName="band" ValueChannel="1" LabelFormatString="F2"
-			Visibility="{Binding ElementName=cb_band, Path=IsChecked, Converter={StaticResource b2v}}"
-			CategoryAxisOffset="1" PlacementOffset="0,0" LabelOffset="-1,0" LabelStyle="{StaticResource BigLabels2}" />
+			Visibility="{Binding ShowGrid, Converter={StaticResource b2v}}" />
+		<yacc:ValueLabels SourceName="colv2" LabelFormatString="F2" CategoryAxisOffset=".625"
+			PlacementOffset="0,1" LabelOffset="0,-1" LabelStyle="{StaticResource BigLabels}" />
+		<yacc:ValueLabels SourceName="colv1" LabelFormatString="F2" CategoryAxisOffset=".375"
+			PlacementOffset="0,1" LabelOffset="0,-1" LabelStyle="{StaticResource BigLabels}" />
+		<yacc:ValueLabels SourceName="colv1" LabelFormatString="F2" CategoryAxisOffset=".375"
+			PlacementOffset="0,1" LabelOffset="0,1" LabelStyle="{StaticResource BigLabels}"
+			LabelFormatter="{StaticResource ColorLabel}" LabelSelector="{StaticResource MinMaxLabel}" />
+		<!-- CANNOT ElementName bind here we're tying into a different XAML namescope -->
+		<yacc:ValueLabels SourceName="band" LabelFormatString="F2" x:Name="values1"
+			Visibility="{Binding ShowBand, Converter={StaticResource b2v}}"
+			CategoryAxisOffset="0" PlacementOffset="0,1" LabelOffset="1,0" LabelTemplate="{StaticResource LabelWithBorder}" />
+		<!-- CANNOT ElementName bind here we're tying into a different XAML namescope -->
+		<yacc:ValueLabels SourceName="band" ValueChannel="1" LabelFormatString="F2" x:Name="values2"
+			Visibility="{Binding ShowBand, Converter={StaticResource b2v}}"
+			CategoryAxisOffset="1" PlacementOffset="0,0" LabelOffset="-1,0" LabelTemplate="{StaticResource LabelWithBorder2}" />
 	</yacc:Chart.Components>
 </yacc:Chart>
 ```
@@ -90,7 +103,7 @@ That seems quite verbose just to "make a chart", but it's a *pretty big chart*; 
 
 In YACC, everything is a "component", and you simply "stack" the components from back-to-front to build up the presentation.
 
-Notice the liberal use of the `x:Name` attribute to "name" things.  This is used as a simple way to "connect" components to each other, e.g. series and axes, series and data sources.  These properties end in `Name`.
+The `x:Name` attribute is used to "name" things.  This is way to "connect" components to each other, e.g. series and axes, series and data sources.  These properties end in `Name`.
 
 Connecting to data source values is via the "member path" binding syntax.  These properties end in `Path`.
 
@@ -109,6 +122,7 @@ Because the order of the components is the order of drawing, the demo `Chart` ha
 * The *Value 1-2 Avg* band *overlays* of all the series (but not the grid lines).
 * The `MarkerSeries` *overlays* the second `ColumnSeries`.
 * The `LineSeries` is *between* the second `ColumnSeries` and the `MarkerSeries`.
+* The different sets of `ValueLabels` overlay everything else.
 
 Don't like that ordering?  You have complete freedom to "play" with stacking order until the desired result is achieved.
 
