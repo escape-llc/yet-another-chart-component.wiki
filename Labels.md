@@ -108,7 +108,7 @@ There are several ways to style labels:
 * for static styling, create your own `Style` and assign to the `LabelStyle`,
 * for dynamic styling, create an `IValueConverter` and assign to the `LabelFormatter`.
 
-In addition, it's possible to dynamically create an alternate label.
+In addition, it's possible to dynamically create an alternate label.  Applying the `ValueLabelPath` to return the data source objects, this opens up the possibility to format an alternate value for the label text.
 
 ### Formatter
 When specified, `ValueLabels` calls the formatter, via `IConvertValue.Convert` with different values of the `targetType` parameter, to indicate what aspect of the label is being queried:
@@ -176,11 +176,5 @@ and reference from the `ValueLabels` you wish to control:
 		PlacementOffset="0,1" LabelOffset="0,1" LabelStyle="{StaticResource BigLabels}"
 		LabelFormatter="{StaticResource ColorLabel}" LabelSelector="{StaticResource MinMaxLabel}" />
 
-
 #### Accessing Data Source Objects
 You *should* note that the style selector is accessing the `Observation` instance that was originally seen by the `ColumnSeries` during processing.  This is done by using the `ValueLabelPath` property, and **setting it to "." (period)**.  This is handled as a "signal" to perform a `RelativeSource` binding, which ends up returning *the binding object itself*, as opposed to *a property of* said object.
-
-### Dynamic Formatting
-When applying the `ValueLabelPath` to return the data source objects, this opens up the possibility to format an alternate value for the label text.
-
-When specified, `ValueLabels` calls `IConvertValue.Convert` to obtain a `String` that is applied to the text, or `null` to leave the default label in place.
