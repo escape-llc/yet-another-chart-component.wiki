@@ -80,7 +80,7 @@ Before a label is created, there is a chance to first decide whether this should
 * `true` (or not `null`) indicates the label *should* be created,
 * `false` (or `null`) indicates the label *should not* be created.
 
-Here's an example from the demo application; it simply "select" the values that correspond to the series *extents* (min/max):
+Here's an example from the demo application.  It "selects" the values that correspond to the series *extents* (min/max):
 
 	public class MinMaxObservationValueConverter : IValueConverter {
 		public object Convert(object value, Type targetType, object parameter, string language) {
@@ -99,6 +99,7 @@ Here's an example from the demo application; it simply "select" the values that 
 		}
 	}
 
+Since it's interfaces "all the way down" in YACC, the sample makes liberal use of the extended `is` capture syntax to tweeze apart the necessary players to perform its "business logic".
 
 ## Style and Format
 There are several ways to style labels:
