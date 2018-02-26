@@ -9,4 +9,4 @@ You will need some slightly different styles, visual states, etc. for phone, in 
 # Known Issues
 These are differences that apply to the phone platform.  These are under investigation, and any assistance is appreciated.
 
-* Set `ClipToDataArea` to `False`.  For some reason, setting the `Clip` property works differently.
+* Set `ClipToDataArea` to `False`.  For some reason, setting the `Clip` property works differently.  We have no idea if this is an emulator bug or not.
