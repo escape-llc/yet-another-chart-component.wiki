@@ -8,6 +8,8 @@ From *Package Manager Console*:
 ```
 [Package page on nuget.org](https://www.nuget.org/packages/eScapeLLC.UWP.Charts/)
 
+[![NuGet version](https://badge.fury.io/nu/escapellc.uwp.core.svg)](https://badge.fury.io/nu/escapellc.uwp.charts)
+
 # Windows Store
 The demo application in the solution is now available in [Windows Store](https://www.microsoft.com/store/apps/9P9XC6Z7R3BW) so you don't have to build it from source to see what it's like.
 
