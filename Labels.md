@@ -118,6 +118,8 @@ When specified, `ValueLabels` calls the formatter, via `IConvertValue.Convert` w
 * if `targetType` is `Style`, return a custom style to replace the "default" or `null` to opt out.
 * if `targetType` is `String`, return an alternate label text to replace the "default" or `null` to opt out.
 
+> Breaking change alert: Starting in 1.5.x the `targetType` parameter is `Tuple<Style,String>` with one call for both values.
+
 The `value` parameter is always an instance of `ILabelSelectorContext`, which is used to make decisions about what to return.  The `parameter` parameter is always `null`, and the `language` is taken from `CultureInfo.CurrentUICulture`.
 
 ### Static Styling
