@@ -72,6 +72,8 @@ The `IValueConverter.Convert` method is used, and the `targetType` parameter is 
 * `String` determines whether custom formatting is desired,
 * `Style` determines whether custom styling is desired.
 
+> Breaking change alert: Starting in 1.5.x the `targetType` parameter and call sequence is changing.
+
 The `value` parameter is used to pass a *context* interface (`ILabelSelectorContext`), by which the converter gains access to the item being processed.  See the source code examples below.
 
 It is possible to "slice and dice" these up among as many or as few `IValueConverter` implementations as desired.
