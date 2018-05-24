@@ -105,7 +105,7 @@ That seems quite verbose just to "make a chart", but it's a *pretty big chart*; 
 
 In YACC, everything is a "component", and you simply "stack" the components from back-to-front to build up the presentation.
 
-The `x:Name` attribute is used to "name" things.  This is way to "connect" components to each other, e.g. series and axes, series and data sources.  These properties end in `Name`.
+The `x:Name` attribute is used to "name" things.  This is the way to "connect" components to each other, e.g. series and axes, series and data sources.  These properties end in `Name`.
 
 Connecting to data source values is via the "member path" binding syntax.  These properties end in `Path`.
 
