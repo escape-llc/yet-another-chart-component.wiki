@@ -33,10 +33,10 @@ Because a `ChartComponent` gets access to the rendering areas available (its own
 Most components only need a single `Layer` to operate properly.
 
 ## Axis Extents
-In order to participate in the render pipeline's *axis extent transfer* phase, a component *must* implement one or both of the `IProvideXXXAxisExtents` interfaces, depending on which axes it is bound to:
+In order to participate in the render pipeline's *axis extent transfer* phase, a component *must* implement the `IProvideValueAxisExtents` interface, when bound to the *value axis*:
 
-* a `DataSeries` is bound to both axes
-* a `HorizontalRule` is bound to the *value axis*.
+* A `DataSeries` is bound to both axes.
+* A `HorizontalRule` is bound to the *value axis*.
 
 > A component *must* do axis extent bookkeeping while creating `Geometry`.
 
@@ -44,11 +44,11 @@ In order to participate in the render pipeline's *axis extent transfer* phase, a
 
 * All series *must*
    * subclass the `DataSeries` (or its subclasses) to be considered a series,
-* *should* implement
+* *Should* implement
    * `IDataSourceRenderer` to observe the `DataSource` values and create `Geometry`,
    * `IRequireAfterAxesComplete` to make calculations based on axis extents,
    * `IRequireTransforms` to adjust transforms.
-* *should not* implement
+* *Should not* implement
    * `IRequireLayout` because the *data region* is used instead.
 
 ## Axis Components
@@ -72,7 +72,7 @@ Any other visual presentation than `DataSeries` et al or `IChartAxis` is conside
 
 * All decorations *must*
    * subclass `ChartComponent`.
-* *should* implement
+* *Should* implement
    * `IRequireLayout` to claim space,
    * `IRequireLayoutComplete` to position and size `Layer`,
    * `IRequireRender` to generate `Geometry`,
