@@ -56,12 +56,15 @@ In order to participate in the render pipeline's *axis extent transfer* phase, a
 * All axes *must*
    * subclass `AxisCommon`,
    * implement `IChartAxis` to be considered an axis.
-* *should* implement
+* *Should* implement
    * `IRequireLayout` to claim space,
    * `IRequireLayoutComplete` to position and size `Layer`,
-   * `IRequireRender` to generate `Geometry`,
    * `IRequireTransforms` to adjust transforms.
-* *must not* implement
+* A _value axis_ _should_ implement:
+   * `IRequireRender` to generate `Geometry`.
+* A _category axis_ _should_ implement:
+   * (One of) the DSRP interface(s) so it can track values and labels.
+* *Must not* implement
    * `IRequireAfterAxesComplete` because `IRequireRender` for an axis runs _after_ axis extents are finalized.
 
 ## Decoration Components
