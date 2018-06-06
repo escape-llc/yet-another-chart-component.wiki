@@ -42,6 +42,8 @@ For *hinted* series, the placement is the "center point" of a geometry, typicall
 
 The reason for "starting" and "ending" is related to the next placement data, the *direction* of the geometry.  For example, a column that represents a negative value starts at *zero* and ends at *a negative number* i.e. it points "down", otherwise it points "up".
 
+![Label Placement Phase 1](http://escape-technology-llc.com/mobile/wp-content/gallery/yacc-diagrams/Label-placement-phase-1.png)
+
 This accounting for the direction allows the placement offset to be the same, and still produce the desired results: mirrored y-axis placement.  For example, a label "outside" a rectangle, remains so on either side of the y-axis zero line.  A simple non-mirrored offset would place the "upper" labels outside, but the "lower" labels *inside*!
 
 ## Label Step
@@ -58,6 +60,8 @@ Label placement starts from the "center point" of the `TextBlock`, and extends i
 * (0,-1) shifts the label "down" (visually __up__) by its half-height.
 
 The label step also takes account of the geometry's direction, so the label moves in a matching direction of the position.
+
+![Label Placement Phase 2](http://escape-technology-llc.com/mobile/wp-content/gallery/yacc-diagrams/Label-placement-phase-2.png)
 
 # Label Generation
 Label generation follows a fixed pipeline, with these customization points:
