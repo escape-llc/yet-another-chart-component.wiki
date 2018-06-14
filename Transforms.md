@@ -80,9 +80,11 @@ Those familiar with graphics programming know about the linear algebra equation 
 
 > We don't (currently) use the `V` matrix; assume it's the *identity matrix*.
 
-Take your coordinates in a column (1x3) vector and multiply, and you get the final "device" coordinate as a column vector.
+Take your coordinates in a row (1x3) vector and multiply, and you get the final "device" coordinate as a row vector.
 
 > **Important**: remember that matrix multiplication is *not commutative*!
+
+> **Note**: it also works using _column vector_ but the `Matrix` is transposed!
 
 ### Projection
 Let's start at the "end" of the pipeline.  This matrix encodes the size and position of the final area to render into.  It's easy to set up:
