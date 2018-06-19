@@ -4,7 +4,7 @@ As should be no surprise, value labels are *a separate component* you configure 
 Labels have a *source* (via the `SourceName` property) which is a `ChartComponent` that provides item values (see below).
 
 ## Channels
-A source *may* be tracking multiple values, like a `StackedColumnSeries` or a `CandlestickSeries`.  Instead of making up specialized names for each value (indeed the `StackedColumnSeries` may have an arbitrary number of values), they are simply numbered, and each one is called a **Channel** (think: Data Acquisition).  The default channel is zero; additional channels increment from there.
+A source *may* be tracking multiple values, like a `StackedColumnSeries`, `CandlestickSeries` or `HorizontalBand`.  Instead of making up specialized names for each value (indeed the `StackedColumnSeries` may have an arbitrary number of values), they are simply numbered, and each one is called a **Channel** (think: Data Acquisition).  The default channel is zero; additional channels increment from there.
 
 The label component can attach to any channel supported by its source, using the `ValueChannel` property.
 
@@ -73,10 +73,7 @@ Rather than re-create the wheel here, YACC uses the ubiquitous `IValueConverter`
 
 The `IValueConverter.Convert` method is used, and the `targetType` parameter is used to "encode" which aspect of the pipeline is being queried.
 * `bool` determines whether to continue with the label generation for this value,
-* `String` determines whether custom formatting is desired,
-* `Style` determines whether custom styling is desired.
-
-> Breaking change alert: Starting in 1.5.x the `targetType` parameter and call sequence is changing.
+* `Tuple<Style,String>` determines whether custom styling and/or formatting is desired.
 
 The `value` parameter is used to pass a *context* interface (`ILabelSelectorContext`), by which the converter gains access to the item being processed.  See the source code examples below.
 
@@ -119,10 +116,11 @@ In addition, it's possible to dynamically create an alternate label.  Applying t
 ### Formatter
 When specified, `ValueLabels` calls the formatter, via `IConvertValue.Convert` with different values of the `targetType` parameter, to indicate what aspect of the label is being queried:
 
-* if `targetType` is `Style`, return a custom style to replace the "default" or `null` to opt out.
-* if `targetType` is `String`, return an alternate label text to replace the "default" or `null` to opt out.
+> Starting in 1.5.x the `targetType` parameter is `Tuple<Style,String>` with one call for both values.
 
-> Breaking change alert: Starting in 1.5.x the `targetType` parameter is `Tuple<Style,String>` with one call for both values.
+Populate the returned `Tuple` as follows:
+* Item1: `Style`, return a custom style to replace the "default" or `null` to opt out.
+* Item2: `String`, return an alternate label text to replace the "default" or `null` to opt out.
 
 The `value` parameter is always an instance of `ILabelSelectorContext`, which is used to make decisions about what to return.  The `parameter` parameter is always `null`, and the `language` is taken from `CultureInfo.CurrentUICulture`.
 
@@ -141,23 +139,16 @@ Here is an example from the *Demo Application*:
 		public object Convert(object value, Type targetType, object parameter, string language) {
 			if(value is ILabelSelectorContext ilssc) {
 				if(ilssc.ItemValue is ISeriesItemValueCustom isivc && isivc.CustomValue is Observation obv) {
-					// finally checked things enough to do something!
-					if (targetType == typeof(Style)) {
+					if (targetType == typeof(Tuple<Style,String>)) {
 						// select the style based on the difference
-						if (obv.Value1 < obv.Value2) return WhenLess;
-						else if (obv.Value1 > obv.Value2) return WhenGreater;
-						return WhenEqual;
-					}
-					else if(targetType == typeof(String)) {
-						// reformat the label based on the difference
+						// format the label based on the difference
 						// select the "trend indicator" in Unicode arrows
-						// Left RIght Arrow (U+2914)
-						var indi = "\u2194";
+						// Left Right Arrow (U+2194)
 						// Down Arrow (U+2193)
-						if (obv.Value1 < obv.Value2) indi = "\u2193";
 						// Up Arrow (U+2191)
-						else if (obv.Value1 > obv.Value2) indi = "\u2191";
-						return String.Format("{0:F2}{1}", Math.Abs(obv.Value1 - obv.Value2), indi);
+						if (obv.Value1 < obv.Value2) return new Tuple<Style,String>(WhenLess, Format(obv, "\u2193"));
+						else if (obv.Value1 > obv.Value2) return new Tuple<Style, String>(WhenGreater, Format(obv, "\u2191"));
+						return new Tuple<Style, String>(WhenEqual, Format(obv, "\u2194"));
 					}
 				}
 			}
