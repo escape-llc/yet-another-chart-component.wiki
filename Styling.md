@@ -29,7 +29,7 @@ Some examples from the demo chart:
 	</Style>
 
 # Text Blocks
-The next element that can be adjusted is `TextBlock` which is used for elements, like *axis tick* and *value* labels.
+The next element that can be adjusted is `TextBlock` which is used for elements, like *axis tick* and *value* labels.  A `ChartComponent` that presents labels has the `LabelStyle` property for you to control.
 
 Again examples from the demo chart:
 
