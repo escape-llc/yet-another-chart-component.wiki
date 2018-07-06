@@ -50,6 +50,8 @@ There is also ability to attach show and hide animations in a similar way.
 
 > Implicit show and hide animations are supported starting at UWP API version 4.
 
+Because of the API version issues, you *may* be responsible for [version adaptive code](https://docs.microsoft.com/en-us/windows/uwp/debug-test-perf/version-adaptive-code), depending on your project settings in Visual Studio.
+
 ### Layers
 A component's access to the Visual Tree is controlled via a `Layer`.  Rather than add visual elements ad hoc, they are managed through this proxy.  The `Layer` provides identification and management of the component's visual elements, and hides how the `Chart` chooses to manage them in __its own__ visual tree.
 
