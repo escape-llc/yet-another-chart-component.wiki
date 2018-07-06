@@ -10,7 +10,7 @@ Another place where non-determinism abounds is in the `DataContextChanged` event
 There are also some subtleties tracking `ObservableCollection` with regard to entering the Visual Tree.  Components that start out in the XAML get triggered through the collection's callbacks very early, before the VT is available.  Again, the `Chart` makes an effort to defer these until such time is appropriate.
 
 ## Coordinates
-Here is where many chart frameworks bite it!  At some point, "series" values must become "chart" values, the "world" to "device" coordinate transformation.  The mistake is made when committing to "device" coordinates for the chart elements.
+At some point, "series" values must become "chart" values, the "world" to "device" coordinate transformation.  A mistake is made when committing to "device" coordinates for the chart elements "too early".
 
 Why is this a mistake?  Re-read the paragraph about `LayoutUpdated` up there!  Even in the case where the layout *really does* require updating, every visual element requires recomputing *new* device coordinates for the new size.  Maybe not an issue for small data sets, but there's a better way anyway.
 
@@ -19,22 +19,23 @@ Since WPF came out, we've had this awesome thing called a `Transform`.  Of cours
 
 Now we've avoided recalculating the entire chart when it resizes.  When the layout changes size, we just adjust the `Transform` for each component, a very fast operation.  There's even the future opportunity to *animate* it!
 
-Rendering a series is now exceedingly simple.  Just build up a `PathGeometry` or whatever in *actual values* from the data, and attach to a `Path` and voila!
-
-Well almost.  How do we get the `Transform`, what with multiple series etc.?  This is where the *Axes* come into play.
+Rendering a series becomes simpler.  Just build up a `PathGeometry` or whatever in *actual values* from the data, and attach to a `Path` and voila!  It's even better if the `Geometry` coordinates are "normalized" in (in one or both dimensions) that makes them "relocatable" without recalculation.
 
 ## Axis Extent Transfer
+How does a `ChartComponent` get the `Transform` it needs, what with multiple series etc.?  This is where the *Axes* come into play.
+
 Rather than "push" axis updates on every value observed, the rendering pipeline "pulls" them at appropriate points.
 
-During the "render" step (either `IDataSourceRenderer` or `IRequireRender`), each `ChartComponent` internally tracks its `Minimum` and `Maximum` values on all axes (it participates in).  At strategic points, rendered `ChartComponents` extents are passed to the *Axes* (via `IProvideXXXAxisExtents`), which then end up with the "global" extents for all components.
+While "observing" values entering the chart (either `IDataSourceRenderer` or `IRequireRender`), each `ChartComponent` internally tracks its `Minimum` and `Maximum` values (on its value axis).  At strategic points, these extents are passed to the *Axes* (via `IProvideXXXAxisExtents`), which then end up with the "global" extents for all components.
 
-Come `AfterAxesFinalized` and `Transform` time, they provide this back to each component, so they can perform calculations based on the axes `Minimum` `Maximum` and `Range`.
+Come `AfterAxesFinalized` and `Transform` time, they provide this back to each component, so they can finalize `Transforms` based on the axes `Minimum` `Maximum` and `Range`.
 
 ## Rendering Components
 The process for rendering falls into these general categories:
 * a *full* render
 * a *transforms* render
 * a *component* render
+* an *incremental* render
 
 ### Layers
 A component's access to the Visual Tree is controlled via a `Layer`.  Rather than add visual elements ad hoc, they are managed through this proxy.  The `Layer` provides identification and management of the component's visual elements, and hides how the `Chart` chooses to manage them in __its own__ visual tree.
@@ -66,6 +67,13 @@ This is very fast, consisting of only the *transform* portion.  This render is p
 
 ### Component Render
 A `ChartComponent` *may* provide "dynamic" values that are not part of the *DSRP* (like `HorizontalRule`), and how the chart is updated when this happens is optimized, i.e. "unnecessary" parts of the rendering logic are skipped.
+
+### Incremental Render
+For `ObservableCollection` and other collections that support `INotifyCollectionChanged`, incremental updates are supported.
+
+This executes the necessary components of a *full* render for entering items, but critically, facilitates the "shifting" of items on the right-hand side of the insert/delete point, and re-executing any dynamic logic (selectors and formatters).
+
+Coupled with *implicit composition animations* on chart elements, this enables a very nice motion effect.
 
 ### Contexts
 Rather than allow `ChartComponent`s to arbitrarily access Visual Tree etc. this process is carefully controlled via *Context* interfaces.  Each method of the rendering "pipeline" has a corresponding `interface` intended to provide only the necessary access.
