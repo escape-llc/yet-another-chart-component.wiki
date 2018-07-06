@@ -37,6 +37,19 @@ The process for rendering falls into these general categories:
 * a *component* render
 * an *incremental* render
 
+### Canvas
+The `Canvas` attached properties, e.g. `Canvas.Left`, are leveraged to enable *implicit composition animations* on chart elements, which are `Path` and `TextBlock`.  The reason for this change: the `Canvas` control takes changes in the attached properties to `Visual.Offset` animations.
+
+> This is coming in 1.6.x.
+
+This has an effect on `Geometry` construction and formation of `Transform` to "offload" some of the offset to the `Canvas` attached properties.
+
+> Implicit composition animations are supported starting at UWP API version 3.
+
+There is also ability to attach show and hide animations in a similar way.
+
+> Implicit show and hide animations are supported starting at UWP API version 4.
+
 ### Layers
 A component's access to the Visual Tree is controlled via a `Layer`.  Rather than add visual elements ad hoc, they are managed through this proxy.  The `Layer` provides identification and management of the component's visual elements, and hides how the `Chart` chooses to manage them in __its own__ visual tree.
 
