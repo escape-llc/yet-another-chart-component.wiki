@@ -20,6 +20,9 @@ This documentation wiki is tied to the **current commit**, and not the **current
 # API Documentation
 The details of all the classes etc. used in YACC can be found at our [documentation page](http://escape-technology-llc.com/documentation/escapellc-uwp-core/) in the API section.
 
+# Cloners
+Shout-out to everyone who has been cloning this repository!  *Any new features or enhancements would be gladly accepted* via a Pull Request.  Thanks in Advance!
+
 # Goals
 * XAML-oriented chart components.
 * View Model friendly.
