@@ -23,3 +23,6 @@ This is based on nuget package version _1.3.0_.
 ## 23-Feb-2018
 This is based on nuget package version _1.4.0_.
 ![yacc demo screen shot](http://escape-technology-llc.com/mobile/wp-content/gallery/main/yacc-chart-demo-18.png)
+## 20-Oct-2019
+This is based on nuget package version _1.6.0_.
+![yacc demo screen shot](https://escape-technology-llc.com/mobile/wp-content/gallery/yacc-diagrams/yacc-chart-demo-19.png)
