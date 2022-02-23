@@ -104,6 +104,8 @@ Let's get started!  Here is a chart from the demo application (in the solution).
 
 XAML is current as of latest commit.  All the "outer" XAML is omitted for clarity. As you can tell by the attached properties, this `Chart` is contained in a `RelativePanel`.  See [Decorations](Decorations) for more info.
 
+> The Demo App is currently only compatible with 6.1.1 of `Microsoft.Toolkit.Uwp.UI.Animations` Nuget package, due to some breaking changes.
+
 ## Overview
 That seems quite verbose just to "make a chart", but it's a *pretty big chart*; the amount of flexibility provided makes up for it!
 
