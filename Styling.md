@@ -50,6 +50,8 @@ Again examples from the demo chart:
 		<Setter Property="HorizontalAlignment" Value="Center"/>
 	</Style>
 
+> You are responsible for styling to fit in the allotted space claimed.
+
 # Style Control
 There are certain calculated values where the `ChartComponent` subclass "overrides" and you cannot style, e.g. the `Width` of a `TextBlock`, and its `Canvas` attached properties.
 
