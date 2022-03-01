@@ -17,7 +17,7 @@ The *Category* axis is meant to be the horizontal axis.  Its layout side is eith
 
 In addition, there is the concept of _category axis offset_ and _size_.  This provides a way to "separate" multiple series in the same "cell" of that index.  For example, when presenting 3 column series, each one **should** have separate category axis offsets and sizes so they don't overlap.  Both the _offset_ and _size_ are "normalized" to [0..1] and represent the fraction of the "cell" to use for dimensions.
 
-The *Value* axis is meant to be the vertical axis.  Its layout side is either `Left` or `Right`.
+The *Value* axis is meant to be the vertical axis.  Its layout side is either `Left` or `Right`.  This is a "continuous" scale based on the numeric values of the series mapped to it.  The tick labels are calculated and positioned automatically based on all series value extents.
 
 > Coming in `2.x.x` axes can be either vertical or horizontal!
 
