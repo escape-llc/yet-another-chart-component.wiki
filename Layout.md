@@ -13,9 +13,13 @@ The chart's rectangle is referenced by the "side":
 * Top, Bottom for *horizontal* elements.  Calculated height, fixed width.
 
 ## Axes
-The *Category* axis is meant to be the horizontal axis.  Its layout side is either `Top` or `Bottom`.
+The *Category* axis is meant to be the horizontal axis.  Its layout side is either `Top` or `Bottom`.  A *Category* axis binds to the item's index, and not its value, and is always "numbered" from zero to collection length minus 1.  Each category has a *label*; this usually comes from your data.
+
+In addition, there is the concept of _category axis offset_ and _size_.  This provides a way to "separate" multiple series in the same "cell" of that index.  For example, when presenting 3 column series, each one **should** have separate category axis offsets and sizes so they don't overlap.  Both the _offset_ and _size_ are "normalized" to [0..1] and represent the fraction of the "cell" to use for dimensions.
 
 The *Value* axis is meant to be the vertical axis.  Its layout side is either `Left` or `Right`.
+
+> Coming in `2.x.x` axes can be either vertical or horizontal!
 
 ## Series
 After all the sides are claimed, the remaining space "in the middle" becomes the rectangle for positioning the `Series` (and other visual) components.  There is no practical limit to number of series, other than performance limits on number of total `Path` and `Geometry` elements XAML can render on a given platform.
